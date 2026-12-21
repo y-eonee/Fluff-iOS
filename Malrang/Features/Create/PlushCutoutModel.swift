@@ -27,7 +27,7 @@ enum PlushCutoutModel {
     let geometry = CutoutSurface.make(alpha: alpha, columns: w, rows: h,
                                       aspect: aspect, height: SceneFactory.dollHeight)
     var cloth = PhysicallyBasedMaterial()
-    cloth.baseColor.tint = Palette.uiColor("#F7EEE1")
+    cloth.baseColor.tint = Palette.uiColor(AppColor.doll.cutoutCloth)
     cloth.roughness = 1.0
     cloth.faceCulling = .none
     if let texture = try? await TextureResource(named: "CozyFabricColor") {

@@ -132,7 +132,7 @@ struct CouchFlowView: View {
                 .id(session.account.profileImageURL)
         } else {
             ZStack {
-                RoundedRectangle(cornerRadius: 12).fill(Color(uiColor: Palette.uiColor("#F25454")))
+                RoundedRectangle(cornerRadius: 12).fill(Color(uiColor: Palette.uiColor(AppColor.couch.youtubeRed)))
                     .frame(width: 40, height: 34)
                 Image("couch_youtube_play").resizable().scaledToFit().frame(width: 16, height: 16)
             }
@@ -162,7 +162,7 @@ struct CouchFlowView: View {
             }.padding(.leading, 10).padding(.trailing, 14).frame(maxWidth: .infinity, alignment: .leading).frame(height: 100)
                 .modifier(RepresentativeSelectionSurface(selected: selected?.id == video.id, radius: 18, neutral: .white))
                 .environment(\.updatedFlowDesign, false)
-                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(selected?.id == video.id ? Color.rep4.c04 : Color(uiColor: Palette.uiColor("#DDDDDD")), lineWidth: selected?.id == video.id ? 1.5 : 1))
+                .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(selected?.id == video.id ? Color.rep4.c04 : Color(uiColor: Palette.uiColor(AppColor.couch.cardBorder)), lineWidth: selected?.id == video.id ? 1.5 : 1))
         }.buttonStyle(.plain).accessibilityAddTraits(selected?.id == video.id ? .isSelected : [])
         Button { session.library.toggleFavorite(video) } label: {
             Image(systemName: session.library.favorite(video) ? "heart.fill" : "heart")
@@ -198,7 +198,7 @@ private struct CouchLoadingArtwork: View {
                     HStack(spacing: 6) {
                         Image("couch_youtube_play").resizable().frame(width: 8, height: 8)
                             .frame(width: 20, height: 14)
-                            .background(Color(uiColor: Palette.uiColor("#F25454")), in: RoundedRectangle(cornerRadius: 4))
+                            .background(Color(uiColor: Palette.uiColor(AppColor.couch.youtubeRed)), in: RoundedRectangle(cornerRadius: 4))
                         Text(failed ? "YouTube · 재생을 확인해 주세요" : "YouTube · 영상을 불러오는 중")
                             .pretendard(.regular, 12)
                     }

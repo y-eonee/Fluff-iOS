@@ -14,7 +14,7 @@ enum CheckedRugMaterial {
             let context = renderer.cgContext
             let tile = 256.0 / 12
             for row in 0..<12 { for column in 0..<12 {
-                Palette.uiColor((row + column).isMultiple(of: 2) ? "#F9F9F4" : "#AFCDE8").setFill()
+                Palette.uiColor((row + column).isMultiple(of: 2) ? AppColor.rug.checkLight : AppColor.rug.checkBlue).setFill()
                 context.fill(CGRect(x: Double(column) * tile, y: Double(row) * tile, width: tile, height: tile))
             } }
             // Bake the room's wool fibers into the checker texture once. Keeping

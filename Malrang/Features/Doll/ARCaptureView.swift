@@ -98,7 +98,7 @@ struct ARCaptureView: View {
                             .pretendard(.medium, 13)
                             .foregroundStyle(.white)
                             .padding(.horizontal, 18).padding(.vertical, 10)
-                            .background(Color(uiColor: Palette.uiColor("#181818")), in: Capsule())
+                            .background(Color(uiColor: Palette.uiColor(AppColor.capture.toast)), in: Capsule())
                         Image(systemName: "hand.tap")
                             .font(.system(size: 30)).foregroundStyle(.white)
                             .opacity(reduceMotion || hintPulse ? 1 : 0.35)

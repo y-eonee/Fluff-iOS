@@ -9,22 +9,18 @@ extension Color {
         static let brown = Color.mib.text.primary
         static let line = Color.mib.line.default
         static let soft = Color.mib.text.secondary
-        static let cream = Color(hex: 0xFEF2CC)
+        static let cream = Color(uiColor: Palette.uiColor(AppColor.brand.cream))
         static let creamText = Color.mib.text.onPrimary
-        static let pink = Color(hex: 0xF7B9C8)
-        static let pinkLight = Color(hex: 0xFBDDE4)
-        static let blue = Color(hex: 0xA6C5E2)
-        static let blueLight = Color(hex: 0xCFE8F2)
-        static let yellow = Color(hex: 0xFDE9A0)
-        static let yellowLight = Color(hex: 0xFCEBC0)
-        static let mint = Color(hex: 0xCDEBD9)
+        static let pink = Color(uiColor: Palette.uiColor(AppColor.brand.pink))
+        static let pinkLight = Color(uiColor: Palette.uiColor(AppColor.brand.pinkLight))
+        static let blue = Color(uiColor: Palette.uiColor(AppColor.brand.blue))
+        static let blueLight = Color(uiColor: Palette.uiColor(AppColor.brand.blueLight))
+        static let yellow = Color(uiColor: Palette.uiColor(AppColor.brand.yellow))
+        static let yellowLight = Color(uiColor: Palette.uiColor(AppColor.brand.yellowLight))
+        static let mint = Color(uiColor: Palette.uiColor(AppColor.brand.mint))
         static let danger = Color("danger")
-        static let dangerLine = Color(hex: 0xC9576F)
-        static let dangerFill = Color(hex: 0xFFF1F3)
-    }
-
-    fileprivate init(hex: UInt32) {
-        self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
+        static let dangerLine = Color(uiColor: Palette.uiColor(AppColor.brand.dangerLine))
+        static let dangerFill = Color(uiColor: Palette.uiColor(AppColor.brand.dangerFill))
     }
 }
 

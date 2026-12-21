@@ -3042,5 +3042,423 @@
       "onSelectingAnother": "replace",
       "source": "User clarification on 2026-11-17; overrides older two-companion source states."
     }
+  },
+  "appColors": {
+    "splash": {
+      "skyTop": "#FEFEFE",
+      "skyBottom": "#C5EFFC"
+    },
+    "chrome": {
+      "tabFrost": "#FFF9F2",
+      "lipStart": "#EFE5FF",
+      "lipEnd": "#F4EBFE",
+      "glassTint": "#E9DFEE"
+    },
+    "flow": {
+      "canvas": "#E5E5E4",
+      "profileStart": "#FEFEFE",
+      "profileEnd": "#D5EBFF",
+      "completionStart": "#FEFEFE",
+      "completionEnd": "#E1F8FF",
+      "header": "#FDFDFD",
+      "blue": "#9CCDFF",
+      "lightBlue": "#CFE6FF",
+      "selectionBorder": "#94C9FF",
+      "selectedStart": "#DCECFF",
+      "selectedEnd": "#B2D8FF",
+      "actionStart": "#1C1A1A",
+      "actionEnd": "#353639",
+      "videoStart": "#FAECDA",
+      "videoMiddle": "#A4D1FF",
+      "videoEnd": "#62AEFC"
+    },
+    "focus": {
+      "giftTop": "#F0E7EF",
+      "giftBottom": "#FBF5E8",
+      "shade": "#493D38",
+      "capsuleBorder": "#7A7A7A",
+      "sheetHandle": "#FFFDF8"
+    },
+    "button": {
+      "secondaryOutline": "#EEEEEE",
+      "shadow": "#4A6B63"
+    },
+    "ambient": {
+      "sheetNeutral": "#F7F7F7",
+      "progress": "#CAE4FE"
+    },
+    "couch": {
+      "youtubeRed": "#F25454",
+      "cardBorder": "#DDDDDD"
+    },
+    "doll": {
+      "backThread": "#CEBFB2",
+      "cutoutCloth": "#F7EEE1",
+      "restThread": "#523221"
+    },
+    "photoSuit": {
+      "base": "#F7F5F4",
+      "earLining": "#DDC9C2",
+      "faceSeam": "#D8D2CE",
+      "faceLining": "#F8F5F2"
+    },
+    "presetDoll": {
+      "bearFur": "#C4AD97",
+      "rabbitFur": "#E3D7CF",
+      "catFur": "#E1D8D2",
+      "bearGarment": "#A67F79",
+      "rabbitGarment": "#9E8CA8",
+      "catGarment": "#94A58D",
+      "bearPocket": "#B4867D",
+      "rabbitPocket": "#A793B0",
+      "catPocket": "#9BAB92",
+      "bearThread": "#C49A90",
+      "rabbitThread": "#BBAACB",
+      "catThread": "#B4C0A4",
+      "strapButton": "#FFF2D9",
+      "bearEarLining": "#CCA5A5",
+      "rabbitEarLining": "#E8B4B5",
+      "photoBacking": "#FFF4E7",
+      "openingEdge": "#F1DEC8",
+      "face": "#523221",
+      "muzzle": "#F0DBC0"
+    },
+    "lighting": {
+      "photoSuitKey": "#FFFDFC",
+      "presetKey": "#FFF0D4",
+      "photoSuitFill": "#F7F5FA",
+      "presetFill": "#FFF3DF",
+      "presetRim": "#FFF8ED",
+      "ambientNightSky": "#9295B4",
+      "ambientNightMiddle": "#B9B0B4",
+      "ambientNightGround": "#D5C8BB",
+      "ambientDaySky": "#DDEBFA",
+      "ambientDayMiddle": "#F5F5F3",
+      "ambientDayGround": "#E8E4DE",
+      "sun": "#FFE1BA",
+      "deskFill": "#FFE3BC"
+    },
+    "capture": {
+      "toast": "#181818"
+    },
+    "focusProp": {
+      "wood": "#EBD4AE",
+      "paper": "#FFF6DE",
+      "ink": "#9B8274",
+      "bookSage": "#A8B59A",
+      "bookPink": "#E8B8B0",
+      "bookBeige": "#D5C4AA",
+      "cup": "#E8B8B0",
+      "pencilSage": "#A8B59A",
+      "pencilPink": "#E8B8B0",
+      "pencilYellow": "#E6C574",
+      "eraser": "#E6C574",
+      "pencilShaft": "#DFAFB0",
+      "smile": "#523221"
+    },
+    "rug": {
+      "checkLight": "#F9F9F4",
+      "checkBlue": "#AFCDE8"
+    },
+    "companion": {
+      "cream": "#FFFDF8",
+      "couchSky": "#97C9E9",
+      "deskBase": "#E8EFF7",
+      "keyWarm": "#FFF3E4",
+      "fillWarm": "#FFF4E7",
+      "deskTop": "#F4E7CF",
+      "deskWall": "#F3D1C7",
+      "deskStripe": "#EABEB5",
+      "curtainFrame": "#FFE8BC",
+      "windowGlass": "#C5DDD4"
+    },
+    "furniture": {
+      "cutawayFloor": "#BED8F5",
+      "cutawayWallSoft": "#FAFAF5",
+      "cutawayWallBlue": "#BEDAF5",
+      "cutawayWallLeft": "#F4FAFF",
+      "cutawayWallStripe": "#C7DFF5",
+      "cutawaySkirting": "#B5D1ED",
+      "cutawayDuvetFold": "#FCFCF8",
+      "cutawayBedWood": "#DEB883",
+      "cutawayDeskWood": "#EBC08B",
+      "cutawayBook": "#BDD2E8",
+      "cutawayShelfLeaf": "#77A44B",
+      "cutawayLampShade": "#FFFDF5",
+      "cutawayLampStem": "#D8AD76",
+      "cutawayPot": "#FFFFFF",
+      "cutawayPlantLeaf": "#7EAA54",
+      "cutawayHeart": "#8BBCE8",
+      "cutawayChairLeg": "#DEB883",
+      "windowFrame": "#8B6449",
+      "deskLegPanel": "#A17450",
+      "lampStem": "#F1EBE3",
+      "chairWood": "#A17450",
+      "wallBack": "#F2F2F4",
+      "wallStripe": "#D9E5F5",
+      "duvetFold": "#F4F1E9",
+      "frame": "#F3F1ED",
+      "wood": "#A17450",
+      "headboard": "#79543C",
+      "bedFrame": "#D8C8B1",
+      "notebookLowerCover": "#BBD0DC",
+      "notebookCover": "#AEC4D3",
+      "pencilCup": "#8FA9BA",
+      "deskLeaf": "#718B50",
+      "deskBook": "#B9C7D1",
+      "windowSkyFallback": "#D9C6EC",
+      "sofaBluePillow": "#B8D3E2",
+      "sofaCreamPillow": "#E9E2D8",
+      "sofaThrow": "#9FB9CB",
+      "plantPot": "#FFFFFF",
+      "plantStem": "#839C64",
+      "plantLeaf": "#7EAA54",
+      "bookend": "#FFFFFF",
+      "headboardPad": "#ECE3D6",
+      "deskWood": "#A17450",
+      "pencilCupInner": "#645A51",
+      "artBlue": "#A8BECF",
+      "artSand": "#DDCEB9",
+      "leafDark": "#496C2C",
+      "leafMid": "#64873C",
+      "leafLight": "#7A984B",
+      "lampGlow": "#FFE3A9",
+      "cutawayBed": "#A2C6F1",
+      "floorDefault": "#B98C68",
+      "bedDefault": "#B6CEDD",
+      "seatDefault": "#F5F2EB",
+      "frameDefault": "#F3F1ED",
+      "lampDefault": "#F5F3EC",
+      "rugDefault": "#F5F1E9",
+      "moonNight": "#EDE9CE",
+      "sunDisc": "#FFE3B0",
+      "cloudNightTop": "#8995B0",
+      "white": "#FFFFFF",
+      "cloudNightBottom": "#52617F",
+      "cloudDayBottom": "#E4F0F6",
+      "foliageNightTop": "#52665D",
+      "foliageDayTop": "#D3E3AA",
+      "foliageNightBottom": "#293D3A",
+      "foliageDayBottom": "#52763D",
+      "contactShadow": "#816A91",
+      "bedKind": "#B8D8EF"
+    },
+    "decorate": {
+      "caption": "#707070"
+    },
+    "choice": {
+      "ivory": "#FBF5EE",
+      "sage": "#8FB8AE",
+      "mint": "#E3EEEA",
+      "butter": "#FFEFD6",
+      "peach": "#F6D5BE",
+      "lavender": "#C3B7E0"
+    },
+    "swatch": {
+      "wood": "#C59B79",
+      "cream": "#FFF6EE",
+      "pink": "#F7B9C8",
+      "blue": "#A6C5E2",
+      "green": "#9FC58B",
+      "yellow": "#FDE9A0"
+    },
+    "popup": {
+      "border": "#E9E9E9",
+      "selectedBorder": "#C6DAFF",
+      "selectedEnd": {
+        "r": 0.6941176653,
+        "g": 0.8470588326,
+        "b": 0.9960784316
+      },
+      "danceSelectedEnd": {
+        "r": 0.7716346383,
+        "g": 0.8834385276,
+        "b": 1.0
+      },
+      "gradientStart": {
+        "r": 0.9974356294,
+        "g": 0.9974356294,
+        "b": 0.9974356294
+      }
+    },
+    "home": {
+      "toast": "#181818",
+      "toastBlocked": "#B55B6C",
+      "doneStart": "#121212",
+      "doneEnd": "#212226"
+    },
+    "radio": {
+      "cream": "#F3DFBA",
+      "sage": "#9EAA84",
+      "gold": "#C5AD77",
+      "front": "#F7E8CA",
+      "speakerBacking": "#B69A75",
+      "strandLight": "#D6B58D",
+      "strandDark": "#B9976D",
+      "tuningRecess": "#B6B894",
+      "tuningScale": "#697F68",
+      "tuningTick": "#E7D5B2",
+      "volumeFace": "#AAB68D",
+      "volumeMark": "#EDE1BD",
+      "indicatorOn": "#A6C6A2",
+      "indicatorOff": "#B9B79B",
+      "indicatorGlow": "#B7CF94"
+    },
+    "room": {
+      "background": "#FFFFF4",
+      "keyLight": "#FFE8DE",
+      "backdropTop": {
+        "r": 0.9974356294,
+        "g": 0.9974356294,
+        "b": 0.9974356294
+      },
+      "backdropBottom": {
+        "r": 0.5414475799,
+        "g": 0.7707237601,
+        "b": 1.0
+      }
+    },
+    "loading": {
+      "ink": "#614A40",
+      "progress": "#76D9F9",
+      "glow": "#D0E7EF",
+      "backdropTop": {
+        "r": 0.9974356294,
+        "g": 0.9974356294,
+        "b": 0.9974356294
+      },
+      "backdropBottom": {
+        "r": 0.8878208995,
+        "g": 0.9736048579,
+        "b": 1.0
+      }
+    },
+    "wood": {
+      "plank1": "#77543F",
+      "plank2": "#835E47",
+      "plank3": "#6F4D39",
+      "plank4": "#90694E",
+      "plank5": "#79533B",
+      "plank6": "#896046",
+      "plank7": "#704C36",
+      "plank8": "#835C43",
+      "seam": "#79563E"
+    },
+    "scene": {
+      "ink": "#659DDF",
+      "woodEdge": "#E7C3A2",
+      "heart": "#F48FA8"
+    },
+    "landscape": {
+      "hillOvercastFar": "#B3CBD5",
+      "hillOvercastMiddle": "#92B5B1",
+      "hillOvercastNear": "#779C88",
+      "hillFar": "#B3CEDC",
+      "hillMiddle": "#90B6AD",
+      "hillNear": "#7CA184",
+      "leafDark": "#71976A",
+      "leafLight": "#91AD80",
+      "leafCool": "#6B9478",
+      "bark": "#A38A6E",
+      "clumpDark": "#82A68A",
+      "clumpLight": "#8BAE90",
+      "clumpCool": "#80A486",
+      "windowFrame": "#C5AB88"
+    },
+    "sky": {
+      "cloud": "#FFFFFF",
+      "moon": "#FFF0CD",
+      "starWarm": "#FFE6B6",
+      "starCool": "#EDF3FF",
+      "sun": "#FFF2CE",
+      "windowShade": "#52648C"
+    },
+    "daylight": {
+      "nightTop": "#1D2949",
+      "nightMiddle": "#394766",
+      "nightBottom": "#65718C",
+      "morningTop": "#A9CCD9",
+      "morningMiddle": "#EDD9D4",
+      "morningBottom": "#FFE8C8",
+      "dayTop": "#8CC3F2",
+      "dayMiddle": "#B4D9F5",
+      "dayBottom": "#E7EDF4",
+      "sunsetTop": "#9A86B5",
+      "sunsetMiddle": "#E6A6AF",
+      "sunsetBottom": "#FFD5A8"
+    },
+    "palette": {
+      "mint": "#8FB8AE",
+      "floorMint": "#C7DDEB",
+      "softMint": "#D4EEF6",
+      "ivory": "#FBF7EF",
+      "surface": "#FFFFFF",
+      "border": "#E8DDCB",
+      "wood": "#E7C7AF",
+      "detail": "#9B8274",
+      "cream": "#FFF0D9",
+      "peach": "#F5DAC1",
+      "blush": "#E8BECD",
+      "lavender": "#C4BADF"
+    },
+    "brand": {
+      "cream": "#FEF2CC",
+      "pink": "#F7B9C8",
+      "pinkLight": "#FBDDE4",
+      "blue": "#A6C5E2",
+      "blueLight": "#CFE8F2",
+      "yellow": "#FDE9A0",
+      "yellowLight": "#FCEBC0",
+      "mint": "#CDEBD9",
+      "dangerLine": "#C9576F",
+      "dangerFill": "#FFF1F3"
+    },
+    "dayCycle": {
+      "midnight": [
+        "#132440",
+        "#304365",
+        "#65758F"
+      ],
+      "preDawn": [
+        "#172C4D",
+        "#3A567B",
+        "#8C9DB5"
+      ],
+      "dawn": [
+        "#6999C7",
+        "#ADCDE7",
+        "#E6E9EE"
+      ],
+      "earlyMorning": [
+        "#4C9DD8",
+        "#97CBEB",
+        "#DCEFFA"
+      ],
+      "morning": [
+        "#4398D5",
+        "#8BC5E9",
+        "#D8EFF9"
+      ],
+      "noon": [
+        "#4A9CD8",
+        "#92C8E8",
+        "#DCEEF3"
+      ],
+      "afternoon": [
+        "#659DD0",
+        "#ADCDE3",
+        "#E6E5DF"
+      ],
+      "sunset": [
+        "#766AAB",
+        "#D9A9BC",
+        "#FFD6A5"
+      ],
+      "dusk": [
+        "#414872",
+        "#9C829C",
+        "#D6ACA5"
+      ]
+    }
   }
 }

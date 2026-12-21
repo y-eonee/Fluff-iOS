@@ -50,14 +50,14 @@ enum WindowSkyModel {
         }
         var clouds: [Entity] = []
         let textile = await PresetTextile.textures()
-        var cloudMaterial = soft("#FFFFFF", glow: 0.025)
+        var cloudMaterial = soft(AppColor.sky.cloud, glow: 0.025)
         if let textile {
             cloudMaterial.baseColor.texture = .init(textile.color)
             cloudMaterial.normal = .init(texture: .init(textile.normal))
         }
         cloudMaterial.textureCoordinateTransform.scale = [5, 3]
         cloudMaterial.sheen = .init(tint: UIColor(white: 0.35, alpha: 1))
-        let fiberMaterial = soft("#FFFFFF", glow: 0.025)
+        let fiberMaterial = soft(AppColor.sky.cloud, glow: 0.025)
         for i in 0..<6 {
             let cloud = Entity(); cloud.name = "sky.cloud.\(i)"
             let scale: Float = [0.82, 0.60, 0.93, 0.54, 0.76, 0.65][i]
@@ -74,7 +74,7 @@ enum WindowSkyModel {
             root.addChild(cloud); clouds.append(cloud)
         }
         do {
-            var moonMaterial = soft("#FFF0CD", glow: 0.16)
+            var moonMaterial = soft(AppColor.sky.moon, glow: 0.16)
             if let textile {
                 moonMaterial.baseColor.texture = .init(textile.color)
                 moonMaterial.normal = .init(texture: .init(textile.normal))
@@ -88,7 +88,7 @@ enum WindowSkyModel {
             let starRoot = Entity(); starRoot.name = "sky.stars"; root.addChild(starRoot)
             let starMesh = sparkle()
             for i in 0..<43 {
-                let star = ModelEntity(mesh: starMesh, materials: [soft(i % 4 == 0 ? "#FFE6B6" : "#EDF3FF", glow: 0.8)])
+                let star = ModelEntity(mesh: starMesh, materials: [soft(i % 4 == 0 ? AppColor.sky.starWarm : AppColor.sky.starCool, glow: 0.8)])
                 star.name = "sky.star.\(i)"
                 star.position = [Float((i * 47 + 13) % 101) / 100 * 4.8 - 2.4,
                                  Float((i * 31 + 7) % 97) / 96 * 2.7 + 0.48, -4.8]
@@ -99,7 +99,7 @@ enum WindowSkyModel {
             }
         }
         do {
-            var sunMaterial = soft("#FFF2CE", glow: 0.18)
+            var sunMaterial = soft(AppColor.sky.sun, glow: 0.18)
             if let textile {
                 sunMaterial.baseColor.texture = .init(textile.color)
                 sunMaterial.normal = .init(texture: .init(textile.normal))
@@ -114,7 +114,7 @@ enum WindowSkyModel {
 
     static func addBirds(to root: Entity) -> [Entity] {
         var material = PhysicallyBasedMaterial()
-        material.baseColor.tint = Palette.uiColor("#52648C")
+        material.baseColor.tint = Palette.uiColor(AppColor.sky.windowShade)
         material.roughness = 1.0
         return (0..<3).map { i in
             let bird = Entity(); bird.name = "sky.bird.\(i)"

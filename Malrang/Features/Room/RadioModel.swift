@@ -38,39 +38,39 @@ import UIKit
             let model = ModelEntity(mesh: mesh, materials: [material]); model.name = name; model.position = position
             root.addChild(model); return model
         }
-        let cream = fabric("#F3DFBA"), sage = solid("#9EAA84"), gold = solid("#C5AD77", metallic: 0.35)
+        let cream = fabric(AppColor.radio.cream), sage = solid(AppColor.radio.sage), gold = solid(AppColor.radio.gold, metallic: 0.35)
         _ = add("radio.case", mesh: paddedCase(size: [0.37, 0.27, 0.17]), at: [0, 0.153, 0], material: cream)
-        _ = add("radio.front", mesh: paddedCase(size: [0.348, 0.245, 0.036]), at: [0, 0.153, 0.077], material: fabric("#F7E8CA"))
+        _ = add("radio.front", mesh: paddedCase(size: [0.348, 0.245, 0.036]), at: [0, 0.153, 0.077], material: fabric(AppColor.radio.front))
         for x: Float in [-0.125, 0.125] {
             _ = add("radio.foot", mesh: .generateSphere(radius: 0.019), at: [x, 0.018, 0], material: sage).scale = [1, 0.72, 0.85]
         }
         let speaker = Entity(); speaker.name = "radio.speaker"; speaker.position = [-0.077, 0.155, 0.094]; root.addChild(speaker)
-        let backing = ModelEntity(mesh: .generateSphere(radius: 0.080), materials: [fabric("#B69A75")]); backing.scale.z = 0.09; speaker.addChild(backing)
+        let backing = ModelEntity(mesh: .generateSphere(radius: 0.080), materials: [fabric(AppColor.radio.speakerBacking)]); backing.scale.z = 0.09; speaker.addChild(backing)
         let rim = ModelEntity(mesh: ring(radius: 0.081, tube: 0.007), materials: [sage]); speaker.addChild(rim)
         let inner = ModelEntity(mesh: ring(radius: 0.074, tube: 0.002), materials: [gold]); inner.position.z = 0.005; speaker.addChild(inner)
         for index in -11...11 {
             let offset = Float(index) * 0.006
             let half = sqrt(max(0, 0.072 * 0.072 - offset * offset))
             for horizontal in [true, false] {
-                let strand = ModelEntity(mesh: .generateCylinder(height: half * 2, radius: 0.0014), materials: [fabric(index.isMultiple(of: 2) ? "#D6B58D" : "#B9976D")])
+                let strand = ModelEntity(mesh: .generateCylinder(height: half * 2, radius: 0.0014), materials: [fabric(index.isMultiple(of: 2) ? AppColor.radio.strandLight : AppColor.radio.strandDark)])
                 strand.name = "radio.grille-strand"
                 strand.position = horizontal ? [0, offset, 0.009] : [offset, 0, 0.011]
                 if horizontal { strand.orientation = simd_quatf(angle: .pi / 2, axis: [0, 0, 1]) }
                 speaker.addChild(strand)
             }
         }
-        _ = add("radio.tuning-recess", mesh: .generateBox(size: [0.112, 0.036, 0.014], cornerRadius: 0.015), at: [0.095, 0.205, 0.097], material: solid("#B6B894"))
-        _ = add("radio.tuning-scale", mesh: .generateBox(size: [0.094, 0.013, 0.004], cornerRadius: 0.005), at: [0.095, 0.205, 0.106], material: solid("#697F68"))
+        _ = add("radio.tuning-recess", mesh: .generateBox(size: [0.112, 0.036, 0.014], cornerRadius: 0.015), at: [0.095, 0.205, 0.097], material: solid(AppColor.radio.tuningRecess))
+        _ = add("radio.tuning-scale", mesh: .generateBox(size: [0.094, 0.013, 0.004], cornerRadius: 0.005), at: [0.095, 0.205, 0.106], material: solid(AppColor.radio.tuningScale))
         for i in 0..<9 {
-            _ = add("radio.tuning-tick", mesh: .generateBox(size: [0.001, i.isMultiple(of: 2) ? 0.009 : 0.005, 0.001]), at: [0.054 + Float(i) * 0.01, 0.205, 0.109], material: solid("#E7D5B2"))
+            _ = add("radio.tuning-tick", mesh: .generateBox(size: [0.001, i.isMultiple(of: 2) ? 0.009 : 0.005, 0.001]), at: [0.054 + Float(i) * 0.01, 0.205, 0.109], material: solid(AppColor.radio.tuningTick))
         }
         _ = add("radio.tuning-slider", mesh: .generateBox(size: [0.025, 0.025, 0.012], cornerRadius: 0.007), at: [playing ? 0.098 : 0.084, 0.205, 0.115], material: sage)
         let knob = add("radio.volume", mesh: .generateCylinder(height: 0.020, radius: 0.027), at: [0.100, 0.114, 0.107], material: sage)
         knob.orientation = simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
-        let knobFace = add("radio.volume-face", mesh: .generateSphere(radius: 0.023), at: [0.100, 0.114, 0.12], material: fabric("#AAB68D")); knobFace.scale.z = 0.2
-        _ = add("radio.volume-mark", mesh: .generateBox(size: [0.002, 0.010, 0.001], cornerRadius: 0.0005), at: [0.100, 0.128, 0.126], material: solid("#EDE1BD"))
-        var indicator = solid(playing ? "#A6C6A2" : "#B9B79B")
-        if playing { indicator.emissiveColor = .init(color: Palette.uiColor("#B7CF94")); indicator.emissiveIntensity = 0.35 }
+        let knobFace = add("radio.volume-face", mesh: .generateSphere(radius: 0.023), at: [0.100, 0.114, 0.12], material: fabric(AppColor.radio.volumeFace)); knobFace.scale.z = 0.2
+        _ = add("radio.volume-mark", mesh: .generateBox(size: [0.002, 0.010, 0.001], cornerRadius: 0.0005), at: [0.100, 0.128, 0.126], material: solid(AppColor.radio.volumeMark))
+        var indicator = solid(playing ? AppColor.radio.indicatorOn : AppColor.radio.indicatorOff)
+        if playing { indicator.emissiveColor = .init(color: Palette.uiColor(AppColor.radio.indicatorGlow)); indicator.emissiveIntensity = 0.35 }
         _ = add("radio.power", mesh: .generateSphere(radius: 0.005), at: [0.143, 0.114, 0.103], material: indicator)
         let antenna = Entity(); antenna.name = "radio.antenna"; antenna.position = [0.120, 0.278, -0.035]
         antenna.orientation = simd_quatf(angle: -0.27, axis: [0, 0, 1]); root.addChild(antenna)

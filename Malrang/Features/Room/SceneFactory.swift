@@ -122,7 +122,7 @@ enum SceneFactory {
     /// Inverted hulls follow each model's real silhouette, including rotations.
     /// The front-facing original mesh occludes the enlarged back-facing outline.
     static func outline(_ furniture: Entity) {
-        var ink = UnlitMaterial(color: Palette.uiColor("#659DDF"))
+        var ink = UnlitMaterial(color: Palette.uiColor(AppColor.scene.ink))
         ink.faceCulling = .front
         func visit(_ node: Entity) {
             for child in Array(node.children) { visit(child) }
@@ -243,7 +243,7 @@ enum SceneFactory {
         board.name = "board"
         board.position = [-0.977, 1.05, 0.74]
 
-        let edge = UnlitMaterial(color: Palette.uiColor("#E7C3A2"), applyPostProcessToneMap: false)
+        let edge = UnlitMaterial(color: Palette.uiColor(AppColor.scene.woodEdge), applyPostProcessToneMap: false)
         board.addChild(ModelEntity(mesh: .generateBox(size: [0.016, 0.38, 0.43]), materials: [edge]))
         if memoArtwork == nil,
            let url = Bundle.main.url(forResource: "memo_board", withExtension: "png")
@@ -304,7 +304,7 @@ enum SceneFactory {
 
     /// 꾸미기 화면에서 고른 가구를 감싸는 반투명 테두리 상자
     static func selectionBox(_ item: RoomItemState) -> Entity {
-        let material = UnlitMaterial(color: Palette.uiColor("#F48FA8"), applyPostProcessToneMap: false)
+        let material = UnlitMaterial(color: Palette.uiColor(AppColor.scene.heart), applyPostProcessToneMap: false)
         let visualSize = item.kind.size
         var size = visualSize
         if item.kind.hangsOnWall {

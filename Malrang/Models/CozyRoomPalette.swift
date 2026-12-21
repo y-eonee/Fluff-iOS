@@ -2,18 +2,18 @@ import Foundation
 
 /// Mint accents follow DESIGN.md; warm furniture colors retain the room's original materials.
 enum CozyRoomPalette {
-    static let mint = "#8FB8AE"
-    static let floorMint = "#C7DDEB"
-    static let softMint = "#D4EEF6"
-    static let ivory = "#FBF7EF"
-    static let surface = "#FFFFFF"
-    static let border = "#E8DDCB"
-    static let wood = "#E7C7AF"
-    static let detail = "#9B8274"
-    static let cream = "#FFF0D9"
-    static let peach = "#F5DAC1"
-    static let blush = "#E8BECD"
-    static let lavender = "#C4BADF"
+    static let mint = AppColor.palette.mint
+    static let floorMint = AppColor.palette.floorMint
+    static let softMint = AppColor.palette.softMint
+    static let ivory = AppColor.palette.ivory
+    static let surface = AppColor.palette.surface
+    static let border = AppColor.palette.border
+    static let wood = AppColor.palette.wood
+    static let detail = AppColor.palette.detail
+    static let cream = AppColor.palette.cream
+    static let peach = AppColor.palette.peach
+    static let blush = AppColor.palette.blush
+    static let lavender = AppColor.palette.lavender
 
     static func color(for name: String, kind: FurnitureKind, fallback: String) -> String {
         let part = name.replacingOccurrences(of: ".pile", with: "")

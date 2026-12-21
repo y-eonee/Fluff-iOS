@@ -618,7 +618,7 @@ struct HomeView: View {
         Text(blockedPlacement.map { "\($0.label) 위에는 인형을 놓을 수 없어요" } ?? "인형을 끌거나 놓을 자리를 눌러요")
             .pretendard(.medium, 13).foregroundStyle(.white)
             .frame(width: 284, height: 32)
-            .background(Color(uiColor: Palette.uiColor(blockedPlacement == nil ? "#181818" : "#B55B6C")), in: RoundedRectangle(cornerRadius: 16))
+            .background(Color(uiColor: Palette.uiColor(blockedPlacement == nil ? AppColor.home.toast : AppColor.home.toastBlocked)), in: RoundedRectangle(cornerRadius: 16))
             .accessibilityIdentifier("doll-placement-toast")
     }
 
@@ -629,8 +629,8 @@ struct HomeView: View {
                 Button("취소", action: cancelPlacement).buttonStyle(CreationSecondaryButton())
                 Button("완료", action: finishPlacement).buttonStyle(.plain)
                     .modifier(RepresentativeActionSurface(primaryFill: LinearGradient(stops: [
-                        .init(color: Color(uiColor: Palette.uiColor("#121212")), location: 0.32171),
-                        .init(color: Color(uiColor: Palette.uiColor("#212226")), location: 0.97364)
+                        .init(color: Color(uiColor: Palette.uiColor(AppColor.home.doneStart)), location: 0.32171),
+                        .init(color: Color(uiColor: Palette.uiColor(AppColor.home.doneEnd)), location: 0.97364)
                     ], startPoint: .top, endPoint: .bottom)))
                     .disabled(blockedPlacement != nil)
             }.environment(\.updatedFlowDesign, true)

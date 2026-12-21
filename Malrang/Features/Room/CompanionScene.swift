@@ -16,7 +16,7 @@ struct CompanionScene: UIViewRepresentable {
   func makeCoordinator() -> Coordinator { Coordinator() }
   func makeUIView(context: Context) -> RoomRenderView {
     let view = RoomRenderView(adaptive: true)
-    view.sceneBackground = (Palette.uiColor("#FFFDF8"))
+    view.sceneBackground = (Palette.uiColor(AppColor.companion.cream))
     context.coordinator.view = view
     return view
   }
@@ -110,7 +110,7 @@ struct CompanionScene: UIViewRepresentable {
       light.light.intensity = 1400
       light.look(at: [0, 0, 0], from: [-2, 4, 3], relativeTo: nil)
       if case .window(let hour, let weather) = kind {
-        view.sceneBackground = Palette.uiColor("#97C9E9")
+        view.sceneBackground = Palette.uiColor(AppColor.companion.couchSky)
         windowStartHour = hour
         root.addChild(await WindowLandscapeModel.make(hour: hour, weather: weather, frameColor: frameColor))
         var shadow = DirectionalLightComponent.Shadow()
@@ -131,7 +131,7 @@ struct CompanionScene: UIViewRepresentable {
             let e = ball(
               snow ? [0.014, 0.014, 0.014] : [0.004, 0.06, 0.004],
               [Float(i % 11) * 0.16 - 0.8, Float(i / 11) * 0.4, -0.9 - Float(i % 3) * 0.25],
-              "#E8EFF7")
+              AppColor.companion.deskBase)
             rain.append(e)
           }
         }
@@ -151,7 +151,7 @@ struct CompanionScene: UIViewRepresentable {
         view.sceneBackground = (.clear)
         view.isOpaque = false
         light.light.intensity = 2300
-        light.light.color = Palette.uiColor("#FFF3E4")
+        light.light.color = Palette.uiColor(AppColor.companion.keyWarm)
         light.look(at: [0, 0.2, 0], from: [-2, 2.4, 2], relativeTo: nil)
         var shadow = DirectionalLightComponent.Shadow()
         shadow.shadowProjection = .automatic(maximumDistance: 2)
@@ -160,7 +160,7 @@ struct CompanionScene: UIViewRepresentable {
         view.lightingExponent = -0.7
         let fill = DirectionalLight()
         fill.light.intensity = 1600
-        fill.light.color = Palette.uiColor("#FFF4E7")
+        fill.light.color = Palette.uiColor(AppColor.companion.fillWarm)
         fill.look(at: [0, 0.2, 0], from: [0, 0.7, 3], relativeTo: nil)
         root.addChild(fill)
         let chosen = Array(dolls.prefix(2))
@@ -178,7 +178,7 @@ struct CompanionScene: UIViewRepresentable {
         camera.look(at: [0, 0.32, 0], from: [0, 0.32, 1.0], relativeTo: nil)
       } else if case .radioArtwork(let playing) = kind {
         light.light.intensity = 2300
-        light.light.color = Palette.uiColor("#FFF3E4")
+        light.light.color = Palette.uiColor(AppColor.companion.keyWarm)
         view.lightingExponent = -0.7
         var radioShadow = DirectionalLightComponent.Shadow()
         radioShadow.shadowProjection = .automatic(maximumDistance: 2)
@@ -186,7 +186,7 @@ struct CompanionScene: UIViewRepresentable {
         light.shadow = radioShadow
         let fill = DirectionalLight()
         fill.light.intensity = 1200
-        fill.light.color = Palette.uiColor("#FFF4E7")
+        fill.light.color = Palette.uiColor(AppColor.companion.fillWarm)
         fill.look(at: [0, 0.2, 0], from: [0, 0.7, 3], relativeTo: nil)
         root.addChild(fill)
         view.sceneBackground = (.clear)
@@ -204,17 +204,17 @@ struct CompanionScene: UIViewRepresentable {
           camera.look(at: bounds.center, from: bounds.center + [0, 0.015, distance], relativeTo: nil)
         }
       } else {
-        view.sceneBackground = (Palette.uiColor("#FFFDF8"))
-        _ = box([2.0, 0.08, 1.5], [0, -0.05, 0], "#F4E7CF")
-        _ = box([2.0, 1.5, 0.025], [0, 0.65, -0.48], "#F3D1C7", radius: 0.005)
+        view.sceneBackground = (Palette.uiColor(AppColor.companion.cream))
+        _ = box([2.0, 0.08, 1.5], [0, -0.05, 0], AppColor.companion.deskTop)
+        _ = box([2.0, 1.5, 0.025], [0, 0.65, -0.48], AppColor.companion.deskWall, radius: 0.005)
         for i in 0..<16 {
           _ = box(
-            [0.065, 1.5, 0.008], [Float(i) * 0.13 - 1, 0.65, -0.46], "#EABEB5", radius: 0.002)
+            [0.065, 1.5, 0.008], [Float(i) * 0.13 - 1, 0.65, -0.46], AppColor.companion.deskStripe, radius: 0.002)
         }
-        _ = box([0.22, 0.68, 0.03], [-0.58, 0.48, -0.42], "#FFE8BC")
-        _ = box([0.17, 0.61, 0.035], [-0.58, 0.48, -0.395], "#C5DDD4")
-        _ = box([0.014, 0.61, 0.04], [-0.58, 0.48, -0.37], "#FFE8BC", radius: 0.002)
-        _ = box([0.20, 0.014, 0.04], [-0.58, 0.48, -0.37], "#FFE8BC", radius: 0.002)
+        _ = box([0.22, 0.68, 0.03], [-0.58, 0.48, -0.42], AppColor.companion.curtainFrame)
+        _ = box([0.17, 0.61, 0.035], [-0.58, 0.48, -0.395], AppColor.companion.windowGlass)
+        _ = box([0.014, 0.61, 0.04], [-0.58, 0.48, -0.37], AppColor.companion.curtainFrame, radius: 0.002)
+        _ = box([0.20, 0.014, 0.04], [-0.58, 0.48, -0.37], AppColor.companion.curtainFrame, radius: 0.002)
         let radio = await RadioModel.make(playing: kind == .radio(playing: true))
         radio.position = [0.22, 0, 0]
         root.addChild(radio)

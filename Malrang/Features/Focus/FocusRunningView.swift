@@ -107,7 +107,7 @@ extension FocusFlowView {
                     .offset(x: width - 69.25, y: 17.08)
                 ZStack(alignment: .leading) {
                     Capsule().fill(Color.rep4.c20).frame(height: 7.936)
-                        .overlay(Capsule().strokeBorder(Color(uiColor: Palette.uiColor("#7A7A7A")), lineWidth: 0.635))
+                        .overlay(Capsule().strokeBorder(Color(uiColor: Palette.uiColor(AppColor.focus.capsuleBorder)), lineWidth: 0.635))
                     Capsule().fill(FlowDesign.lightBlue).frame(width: width * setProgress, height: 6.735)
                 }.frame(height: 15).offset(y: 114.70)
                 HStack {

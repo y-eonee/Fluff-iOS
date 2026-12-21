@@ -60,7 +60,7 @@ final class RoomSceneEntrance {
         if entrance.finished {
             restore()
             view.isUserInteractionEnabled = true
-            if entrance.kind == .home { view.sceneBackground = Palette.uiColor("#FFFFF4") }
+            if entrance.kind == .home { view.sceneBackground = Palette.uiColor(AppColor.room.background) }
             return
         }
         view.isUserInteractionEnabled = false

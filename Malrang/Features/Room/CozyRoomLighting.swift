@@ -24,8 +24,8 @@ enum CozyRoomLighting {
     format.scale = 1
     let image = UIGraphicsImageRenderer(size: size, format: format).image { renderer in
       // Keep the night sky dark while giving the room readable, soft ambient light.
-      let ambientSky = profile.phase == .night ? ["#9295B4", "#B9B0B4", "#D5C8BB"]
-        : profile.phase == .day ? ["#DDEBFA", "#F5F5F3", "#E8E4DE"] : profile.sky
+      let ambientSky = profile.phase == .night ? [AppColor.lighting.ambientNightSky, AppColor.lighting.ambientNightMiddle, AppColor.lighting.ambientNightGround]
+        : profile.phase == .day ? [AppColor.lighting.ambientDaySky, AppColor.lighting.ambientDayMiddle, AppColor.lighting.ambientDayGround] : profile.sky
       let colors = (ambientSky + [ambientSky.last!]).map { Palette.uiColor($0).cgColor }
       if let gradient = CGGradient(
         colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray,
@@ -103,7 +103,7 @@ enum CozyRoomLighting {
     lighting.name = "window-lighting"
     let sun = SpotLight()
     sun.name = "window-sunlight"
-    sun.light.color = Palette.uiColor("#FFE1BA")
+    sun.light.color = Palette.uiColor(AppColor.lighting.sun)
     sun.light.intensity = 2600
     sun.light.attenuationRadius = 4
     sun.light.innerAngleInDegrees = 14
@@ -117,7 +117,7 @@ enum CozyRoomLighting {
     // Use a real light so moved furniture receives the light and casts shadows.
     let deskFill = SpotLight()
     deskFill.name = "window-desk-fill"
-    deskFill.light.color = Palette.uiColor("#FFE3BC")
+    deskFill.light.color = Palette.uiColor(AppColor.lighting.deskFill)
     deskFill.light.intensity = 1600
     deskFill.light.attenuationRadius = 4
     deskFill.light.innerAngleInDegrees = 10

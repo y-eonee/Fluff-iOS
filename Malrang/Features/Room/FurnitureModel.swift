@@ -16,12 +16,12 @@ enum FurnitureModel {
     static func color(for finish: Finish, kind: FurnitureKind) -> UIColor {
         switch finish {
         case .main, .plain: Palette.uiColor(kind.defaultColorName)
-        case .wood: Palette.uiColor("#C59B79")
-        case .cream: Palette.uiColor("#FFF6EE")
-        case .pink: Palette.uiColor("#F7B9C8")
-        case .blue: Palette.uiColor("#A6C5E2")
-        case .green: Palette.uiColor("#9FC58B")
-        case .yellow: Palette.uiColor("#FDE9A0")
+        case .wood: Palette.uiColor(AppColor.swatch.wood)
+        case .cream: Palette.uiColor(AppColor.swatch.cream)
+        case .pink: Palette.uiColor(AppColor.swatch.pink)
+        case .blue: Palette.uiColor(AppColor.swatch.blue)
+        case .green: Palette.uiColor(AppColor.swatch.green)
+        case .yellow: Palette.uiColor(AppColor.swatch.yellow)
         }
     }
 

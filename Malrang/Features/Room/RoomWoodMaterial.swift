@@ -33,12 +33,12 @@ enum RoomWoodMaterial {
         format.scale = 1
         let image = UIGraphicsImageRenderer(size: CGSize(width: 512, height: 512), format: format).image { renderer in
             let context = renderer.cgContext
-            let shades = ["#77543F", "#835E47", "#6F4D39", "#90694E", "#79533B", "#896046", "#704C36", "#835C43"]
+            let shades = [AppColor.wood.plank1, AppColor.wood.plank2, AppColor.wood.plank3, AppColor.wood.plank4, AppColor.wood.plank5, AppColor.wood.plank6, AppColor.wood.plank7, AppColor.wood.plank8]
             for board in 0..<8 {
                 let x = CGFloat(board * 64)
                 Palette.uiColor(shades[board]).setFill()
                 context.fill(CGRect(x: x, y: 0, width: 64, height: 512))
-                context.setStrokeColor(Palette.uiColor("#79563E").withAlphaComponent(0.48).cgColor)
+                context.setStrokeColor(Palette.uiColor(AppColor.wood.seam).withAlphaComponent(0.48).cgColor)
                 context.setLineWidth(1)
                 context.move(to: CGPoint(x: x, y: 0)); context.addLine(to: CGPoint(x: x, y: 512)); context.strokePath()
                 let seam = CGFloat((board * 173 + 93) % 512)

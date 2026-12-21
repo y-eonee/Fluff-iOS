@@ -5,8 +5,8 @@ struct BrandSplashView: View {
     var body: some View {
         ZStack {
             LinearGradient(stops: [
-                .init(color: Color(uiColor: Palette.uiColor("#FEFEFE")), location: 0.10938),
-                .init(color: Color(uiColor: Palette.uiColor("#C5EFFC")), location: 0.89062)
+                .init(color: Color(uiColor: Palette.uiColor(AppColor.splash.skyTop)), location: 0.10938),
+                .init(color: Color(uiColor: Palette.uiColor(AppColor.splash.skyBottom)), location: 0.89062)
             ], startPoint: UnitPoint(x: 0.18, y: 0), endPoint: UnitPoint(x: 0.82, y: 1))
             ZStack(alignment: .topLeading) {
                 Image("fluff_splash_character").resizable().scaledToFit()
