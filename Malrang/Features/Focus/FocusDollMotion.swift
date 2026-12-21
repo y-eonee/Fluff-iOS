@@ -22,7 +22,7 @@ final class FocusDollMotion {
             result.roughness = 0.95
             return result
         }
-        let wood = material("#EBD4AE")
+        let wood = material(AppColor.focusProp.wood)
         func add(_ mesh: MeshResource, _ position: SIMD3<Float>, _ mat: PhysicallyBasedMaterial) -> ModelEntity {
             let entity = ModelEntity(mesh: mesh, materials: [mat]); entity.position = position
             props.addChild(entity); return entity
@@ -35,8 +35,8 @@ final class FocusDollMotion {
         }
         props.name = "focus.study-desk"
         // Real study materials replace the sewing spool, flower and needle.
-        let paper = material("#FFF6DE")
-        let ink = material("#9B8274")
+        let paper = material(AppColor.focusProp.paper)
+        let ink = material(AppColor.focusProp.ink)
         let book = Entity(); book.name = "focus.study-book"; props.addChild(book)
         for side: Float in [-1, 1] {
             let page = ModelEntity(mesh: .generateBox(size: [0.06, 0.005, 0.075], cornerRadius: 0.002), materials: [paper])
@@ -49,16 +49,16 @@ final class FocusDollMotion {
                 book.addChild(line)
             }
         }
-        for (index, color) in ["#A8B59A", "#E8B8B0", "#D5C4AA"].enumerated() {
+        for (index, color) in [AppColor.focusProp.bookSage, AppColor.focusProp.bookPink, AppColor.focusProp.bookBeige].enumerated() {
             let y = 0.10 + Float(index) * 0.009
             _ = add(.generateBox(size: [0.054, 0.009, 0.063], cornerRadius: 0.002), [-0.105, y, 0.13], material(color))
         }
-        let cup = add(.generateCylinder(height: 0.03, radius: 0.013), [0.115, 0.112, 0.10], material("#E8B8B0"))
+        let cup = add(.generateCylinder(height: 0.03, radius: 0.013), [0.115, 0.112, 0.10], material(AppColor.focusProp.cup))
         cup.name = "focus.pencil-cup"
-        for (index, color) in ["#A8B59A", "#E8B8B0", "#E6C574"].enumerated() {
+        for (index, color) in [AppColor.focusProp.pencilSage, AppColor.focusProp.pencilPink, AppColor.focusProp.pencilYellow].enumerated() {
             _ = add(.generateCylinder(height: 0.045, radius: 0.0015), [0.109 + Float(index) * 0.005, 0.135, 0.10], material(color))
         }
-        _ = add(.generateBox(size: [0.036, 0.004, 0.026], cornerRadius: 0.001), [0.105, 0.098, 0.155], material("#E6C574"))
+        _ = add(.generateBox(size: [0.036, 0.004, 0.026], cornerRadius: 0.001), [0.105, 0.098, 0.155], material(AppColor.focusProp.eraser))
         if let arm = doll.findEntity(named: DollPart.leftArm.rawValue) {
             let pencil = Entity(); pencil.name = "focus.pencil"
             // Keep the pink shaft in front of the hood when the writing arm
@@ -66,7 +66,7 @@ final class FocusDollMotion {
             pencil.position = [0, 0.020, 0.045]
             pencil.orientation = simd_quatf(angle: 1.0, axis: [1, 0, 0])
                 * simd_quatf(angle: 0.60, axis: [0, 0, 1])
-            let shaft = ModelEntity(mesh: .generateCylinder(height: 0.075, radius: 0.0022), materials: [material("#DFAFB0")])
+            let shaft = ModelEntity(mesh: .generateCylinder(height: 0.075, radius: 0.0022), materials: [material(AppColor.focusProp.pencilShaft)])
             pencil.addChild(shaft)
             let tip = ModelEntity(mesh: .generateCylinder(height: 0.006, radius: 0.0008), materials: [ink])
             tip.position.y = -0.0405; pencil.addChild(tip)
@@ -80,7 +80,7 @@ final class FocusDollMotion {
                     let angle = Float(i) / 24 * .pi
                     return eye.position + SIMD3<Float>(cos(angle) * 0.011, sin(angle) * 0.007, 0.003)
                 }
-                let smile = PresetEmbroidery.line(path, radius: 0.0018, material: material("#523221"), name: "focus.smiling-eye")
+                let smile = PresetEmbroidery.line(path, radius: 0.0018, material: material(AppColor.focusProp.smile), name: "focus.smiling-eye")
                 head.addChild(smile); smiles.append(smile)
             }
         }

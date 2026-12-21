@@ -67,7 +67,7 @@ enum DollRestPose {
     if let head = entity.findEntity(named: DollPart.head.rawValue), head.findEntity(named: "sleep.closed-eyes") == nil {
       let closed = Entity(); closed.name = "sleep.closed-eyes"
       var thread = PhysicallyBasedMaterial()
-      thread.baseColor.tint = Palette.uiColor("#523221"); thread.roughness = 1.0
+      thread.baseColor.tint = Palette.uiColor(AppColor.doll.restThread); thread.roughness = 1.0
       for eye in head.children.filter({ $0.name == "eye" }) {
         eye.isEnabled = false
         let points = (0...16).map { i -> SIMD3<Float> in

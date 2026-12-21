@@ -131,7 +131,7 @@ extension DecorateView {
                     }.buttonStyle(RoomPressStyle()).offset(x: -4)
                 }
             Text("가구를 끌어서 위치를 옮길 수 있어요").pretendard(.regular, 13, tracking: -0.65)
-                .foregroundStyle(Color(uiColor: Palette.uiColor("#707070")))
+                .foregroundStyle(Color(uiColor: Palette.uiColor(AppColor.decorate.caption)))
                 .frame(height: 18.85).padding(.top, item.kind.category == .decor ? 14 : 19)
             HStack(spacing: 6.1) {
                 if item.kind.isMovable {

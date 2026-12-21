@@ -3,24 +3,24 @@ import SwiftUI
 /// November flow revisions: 1727:21870 / 1727:24810 / 1727:22870.
 /// Kept separate from the original four-screen tokens used by room editing.
 enum FlowDesign {
-    static let canvas = Color(uiColor: Palette.uiColor("#E5E5E4"))
+    static let canvas = Color(uiColor: Palette.uiColor(AppColor.flow.canvas))
     // Figma 2019:9651 / 1727:22610 share the room gradient's diagonal axis.
     static let profileBackground = RepresentativeGradient(
-        stops: [.init(color: Color(uiColor: Palette.uiColor("#FEFEFE")), location: 0),
-                .init(color: Color(uiColor: Palette.uiColor("#D5EBFF")), location: 1)],
+        stops: [.init(color: Color(uiColor: Palette.uiColor(AppColor.flow.profileStart)), location: 0),
+                .init(color: Color(uiColor: Palette.uiColor(AppColor.flow.profileEnd)), location: 1)],
         transform: RepresentativeGradients.roomBackground.transform, opacity: 1)
     static let completionBackground = RepresentativeGradient(
-        stops: [.init(color: Color(uiColor: Palette.uiColor("#FEFEFE")), location: 0),
-                .init(color: Color(uiColor: Palette.uiColor("#E1F8FF")), location: 0.9697805643081665)],
+        stops: [.init(color: Color(uiColor: Palette.uiColor(AppColor.flow.completionStart)), location: 0),
+                .init(color: Color(uiColor: Palette.uiColor(AppColor.flow.completionEnd)), location: 0.9697805643081665)],
         transform: RepresentativeGradients.roomBackground.transform, opacity: 1)
     static let headerHeight: CGFloat = 60
-    static let header = Color(uiColor: Palette.uiColor("#FDFDFD"))
-    static let blue = Color(uiColor: Palette.uiColor("#9CCDFF"))
-    static let lightBlue = Color(uiColor: Palette.uiColor("#CFE6FF"))
-    static let selectionBorder = Color(uiColor: Palette.uiColor("#94C9FF"))
-    static let selected = LinearGradient(colors: [Color(uiColor: Palette.uiColor("#DCECFF")), Color(uiColor: Palette.uiColor("#B2D8FF"))], startPoint: .top, endPoint: .bottom)
-    static let action = LinearGradient(stops: [.init(color: Color(uiColor: Palette.uiColor("#1C1A1A")), location: 0.32171), .init(color: Color(uiColor: Palette.uiColor("#353639")), location: 0.97364)], startPoint: .top, endPoint: .bottom)
-    static let video = LinearGradient(stops: [.init(color: Color(uiColor: Palette.uiColor("#FAECDA")), location: 0), .init(color: Color(uiColor: Palette.uiColor("#A4D1FF")), location: 0.27129), .init(color: Color(uiColor: Palette.uiColor("#62AEFC")), location: 0.71429)], startPoint: .topLeading, endPoint: .bottomTrailing)
+    static let header = Color(uiColor: Palette.uiColor(AppColor.flow.header))
+    static let blue = Color(uiColor: Palette.uiColor(AppColor.flow.blue))
+    static let lightBlue = Color(uiColor: Palette.uiColor(AppColor.flow.lightBlue))
+    static let selectionBorder = Color(uiColor: Palette.uiColor(AppColor.flow.selectionBorder))
+    static let selected = LinearGradient(colors: [Color(uiColor: Palette.uiColor(AppColor.flow.selectedStart)), Color(uiColor: Palette.uiColor(AppColor.flow.selectedEnd))], startPoint: .top, endPoint: .bottom)
+    static let action = LinearGradient(stops: [.init(color: Color(uiColor: Palette.uiColor(AppColor.flow.actionStart)), location: 0.32171), .init(color: Color(uiColor: Palette.uiColor(AppColor.flow.actionEnd)), location: 0.97364)], startPoint: .top, endPoint: .bottom)
+    static let video = LinearGradient(stops: [.init(color: Color(uiColor: Palette.uiColor(AppColor.flow.videoStart)), location: 0), .init(color: Color(uiColor: Palette.uiColor(AppColor.flow.videoMiddle)), location: 0.27129), .init(color: Color(uiColor: Palette.uiColor(AppColor.flow.videoEnd)), location: 0.71429)], startPoint: .topLeading, endPoint: .bottomTrailing)
 }
 
 private struct UpdatedFlowDesignKey: EnvironmentKey {

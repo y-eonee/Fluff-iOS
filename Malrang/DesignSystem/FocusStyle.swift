@@ -2,15 +2,15 @@ import SwiftUI
 
 /// Figma Cotton tokens, shared by all focus states.
 enum FocusStyle {
-    static let giftTop = Color(uiColor: Palette.uiColor("#F0E7EF"))
-    static let giftBottom = Color(uiColor: Palette.uiColor("#FBF5E8"))
+    static let giftTop = Color(uiColor: Palette.uiColor(AppColor.focus.giftTop))
+    static let giftBottom = Color(uiColor: Palette.uiColor(AppColor.focus.giftBottom))
     static let canvas = Color.mib.bg.screen
     static let paper = Color.mib.bg.surface
     static let ink = Color.mib.text.primary
     static let muted = Color.mib.text.secondary
     static let line = Color.mib.line.default
     static let sage = Color.mib.action.primary
-    static let shade = Color(uiColor: Palette.uiColor("#493D38"))
+    static let shade = Color(uiColor: Palette.uiColor(AppColor.focus.shade))
     static let inset: CGFloat = 24
     static let radius: CGFloat = 24
     static let buttonHeight: CGFloat = 60

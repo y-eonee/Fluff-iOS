@@ -224,8 +224,8 @@ struct RoomSceneView: UIViewRepresentable {
             light.light.intensity = parent.isCozyRoom ? 1250 : 2500
             if parent.isCozyRoom {
                 view.configureBloom()
-                light.light.color = Palette.uiColor("#FFE8DE")
-                view.sceneBackground = parent.mode == .decorate || parent.entrance?.finished == false ? .clear : Palette.uiColor("#FFFFF4")
+                light.light.color = Palette.uiColor(AppColor.room.keyLight)
+                view.sceneBackground = parent.mode == .decorate || parent.entrance?.finished == false ? .clear : Palette.uiColor(AppColor.room.background)
                 view.lightingExponent = 0.05
             }
             light.shadow = DirectionalLightComponent.Shadow(maximumDistance: 6, depthBias: 2)

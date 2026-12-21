@@ -80,54 +80,54 @@ enum CozyFurniture {
             // The cutaway source uses pale blue/white checks and honey timber.
             // Keep these material changes independent from saved custom colors.
             if cutaway, item.colorName == nil {
-                if item.kind == .floor, surfacePart == "floor" { color = "#BED8F5" }
+                if item.kind == .floor, surfacePart == "floor" { color = AppColor.furniture.cutawayFloor }
                 if item.kind == .floor, surfacePart == "floor.tile" {
-                    color = hex == CozyRoomPalette.softMint ? "#FAFAF5" : "#BEDAF5"
+                    color = hex == CozyRoomPalette.softMint ? AppColor.furniture.cutawayWallSoft : AppColor.furniture.cutawayWallBlue
                 }
-                if item.kind == .wall, surfacePart == "wall.left" { color = "#F4FAFF" }
-                if item.kind == .wall, surfacePart.hasPrefix("wall.stripe.") { color = "#C7DFF5" }
-                if item.kind == .wall, surfacePart.hasPrefix("skirting.") { color = "#B5D1ED" }
-                if item.kind == .bed, surfacePart.hasPrefix("duvet.fold") { color = "#FCFCF8" }
-                if item.kind == .bed, ["frame", "headboard", "leg", "leg.foot"].contains(surfacePart) { color = "#DEB883" }
-                if item.kind == .desk, ["desktop", "leg", "leg.foot"].contains(surfacePart) { color = "#EBC08B" }
-                if item.kind == .shelf, surfacePart == "book.cover" || surfacePart == "book.spine" { color = "#BDD2E8" }
-                if item.kind == .shelf, surfacePart.contains("leaf") { color = "#77A44B" }
-                if item.kind == .lamp, surfacePart == "shade" { color = "#FFFDF5" }
-                if item.kind == .lamp, ["base", "stem"].contains(surfacePart) { color = "#D8AD76" }
-                if item.kind == .plant, surfacePart == "pot" { color = "#FFFFFF" }
-                if item.kind == .plant, surfacePart == "leaf" { color = "#7EAA54" }
+                if item.kind == .wall, surfacePart == "wall.left" { color = AppColor.furniture.cutawayWallLeft }
+                if item.kind == .wall, surfacePart.hasPrefix("wall.stripe.") { color = AppColor.furniture.cutawayWallStripe }
+                if item.kind == .wall, surfacePart.hasPrefix("skirting.") { color = AppColor.furniture.cutawaySkirting }
+                if item.kind == .bed, surfacePart.hasPrefix("duvet.fold") { color = AppColor.furniture.cutawayDuvetFold }
+                if item.kind == .bed, ["frame", "headboard", "leg", "leg.foot"].contains(surfacePart) { color = AppColor.furniture.cutawayBedWood }
+                if item.kind == .desk, ["desktop", "leg", "leg.foot"].contains(surfacePart) { color = AppColor.furniture.cutawayDeskWood }
+                if item.kind == .shelf, surfacePart == "book.cover" || surfacePart == "book.spine" { color = AppColor.furniture.cutawayBook }
+                if item.kind == .shelf, surfacePart.contains("leaf") { color = AppColor.furniture.cutawayShelfLeaf }
+                if item.kind == .lamp, surfacePart == "shade" { color = AppColor.furniture.cutawayLampShade }
+                if item.kind == .lamp, ["base", "stem"].contains(surfacePart) { color = AppColor.furniture.cutawayLampStem }
+                if item.kind == .plant, surfacePart == "pot" { color = AppColor.furniture.cutawayPot }
+                if item.kind == .plant, surfacePart == "leaf" { color = AppColor.furniture.cutawayPlantLeaf }
             }
-            if cutaway, item.kind == .frame, surfacePart.hasPrefix("heart") { color = "#8BBCE8" }
-            if cutaway, item.kind == .chair, ["leg", "leg.foot"].contains(surfacePart) { color = "#DEB883" }
-            if !cutaway, part.hasPrefix("window."), item.windowFrameColor == nil { color = "#8B6449" }
+            if cutaway, item.kind == .frame, surfacePart.hasPrefix("heart") { color = AppColor.furniture.cutawayHeart }
+            if cutaway, item.kind == .chair, ["leg", "leg.foot"].contains(surfacePart) { color = AppColor.furniture.cutawayChairLeg }
+            if !cutaway, part.hasPrefix("window."), item.windowFrameColor == nil { color = AppColor.furniture.windowFrame }
             if !cutaway, part.hasPrefix("art.") { color = hex }
             if !cutaway, part.hasPrefix("sofa.") { color = hex }
-            if !cutaway, item.kind == .desk, part == "leg.panel" { color = "#A17450" }
-            if !cutaway, item.kind == .lamp, ["base", "stem"].contains(part) { color = "#F1EBE3" }
-            if !cutaway, item.kind == .chair, ["leg", "leg.foot", "back.support"].contains(part) { color = "#A17450" }
+            if !cutaway, item.kind == .desk, part == "leg.panel" { color = AppColor.furniture.deskLegPanel }
+            if !cutaway, item.kind == .lamp, ["base", "stem"].contains(part) { color = AppColor.furniture.lampStem }
+            if !cutaway, item.kind == .chair, ["leg", "leg.foot", "back.support"].contains(part) { color = AppColor.furniture.chairWood }
             if !cutaway, item.colorName == nil {
-                if item.kind == .wall, surfacePart == "wall.back" { color = "#F2F2F4" }
-                if item.kind == .wall, surfacePart.hasPrefix("wall.stripe.") { color = "#D9E5F5" }
-                if item.kind == .bed, surfacePart.hasPrefix("duvet.fold") { color = "#F4F1E9" }
-                if item.kind == .frame, surfacePart == "frame" { color = "#F3F1ED" }
+                if item.kind == .wall, surfacePart == "wall.back" { color = AppColor.furniture.wallBack }
+                if item.kind == .wall, surfacePart.hasPrefix("wall.stripe.") { color = AppColor.furniture.wallStripe }
+                if item.kind == .bed, surfacePart.hasPrefix("duvet.fold") { color = AppColor.furniture.duvetFold }
+                if item.kind == .frame, surfacePart == "frame" { color = AppColor.furniture.frame }
                 if ["shelf", "desktop", "leg", "leg.foot", "frame", "skirting.left", "skirting.back"].contains(surfacePart),
-                   item.kind != .chair && item.kind != .frame { color = "#A17450" }
-                if item.kind == .bed, surfacePart == "headboard" { color = "#79543C" }
-                if item.kind == .bed, surfacePart == "frame" { color = "#D8C8B1" }
+                   item.kind != .chair && item.kind != .frame { color = AppColor.furniture.wood }
+                if item.kind == .bed, surfacePart == "headboard" { color = AppColor.furniture.headboard }
+                if item.kind == .bed, surfacePart == "frame" { color = AppColor.furniture.bedFrame }
                 if item.kind == .bed, ["headboard.pad", "footboard"].contains(surfacePart) { color = hex }
                 if item.kind == .desk {
-                    if surfacePart == "notebook.lower.cover" { color = "#BBD0DC" }
-                    if surfacePart == "notebook.cover" { color = "#AEC4D3" }
-                    if surfacePart == "pencil.cup" { color = "#8FA9BA" }
+                    if surfacePart == "notebook.lower.cover" { color = AppColor.furniture.notebookLowerCover }
+                    if surfacePart == "notebook.cover" { color = AppColor.furniture.notebookCover }
+                    if surfacePart == "pencil.cup" { color = AppColor.furniture.pencilCup }
                 }
                 if item.kind == .shelf {
-                    if surfacePart.contains("leaf") { color = "#718B50" }
-                    if surfacePart == "book.cover" || surfacePart == "book.spine" { color = "#B9C7D1" }
+                    if surfacePart.contains("leaf") { color = AppColor.furniture.deskLeaf }
+                    if surfacePart == "book.cover" || surfacePart == "book.spine" { color = AppColor.furniture.deskBook }
                 }
             }
             // Resolve each wall independently, after the room palette overrides.
             if item.kind == .wall, surfacePart == "wall.back" {
-                color = item.rightWallColorName ?? (cutaway ? CozyRoomPalette.ivory : "#F2F2F4")
+                color = item.rightWallColorName ?? (cutaway ? CozyRoomPalette.ivory : AppColor.furniture.wallBack)
             }
             let glow: Float = part.hasPrefix("window") ? (cutaway ? 0.75 : 0.20) : (item.kind == .lamp && part == "shade" ? -0.65 : (item.kind == .bed && (part == "headboard" || part == "frame") ? 0.12 : (cutaway && item.kind == .chair && !["leg", "leg.foot"].contains(surfacePart) ? 0.75 : 0)))
             // These cushion meshes are closed with outward winding. Threads and
@@ -283,7 +283,7 @@ enum CozyFurniture {
             }
             }
             // 창문은 벽의 자식으로 두어 벽 전체 교체 시 함께 정리된다.
-            let sky = ModelEntity(mesh: archedPane(), materials: [windowSky ?? UnlitMaterial(color: Palette.uiColor("#D9C6EC"))])
+            let sky = ModelEntity(mesh: archedPane(), materials: [windowSky ?? UnlitMaterial(color: Palette.uiColor(AppColor.furniture.windowSkyFallback))])
             sky.name = "window.sky"
             sky.position = [-0.982, 0.70, 0.16]
             sky.components.set(DynamicLightShadowComponent(castsShadow: false))
@@ -360,12 +360,12 @@ enum CozyFurniture {
             }
             ball("flower.center", [0.083, 0.09, 0.083], [0, 0.225, 0], CozyRoomPalette.mint)
             } else {
-                box("sofa.blue-pillow", [s.x * 0.31, 0.21, 0.085], [-s.x * 0.18, 0.27, -s.z * 0.15], "#B8D3E2", radius: 0.04)
-                box("sofa.cream-pillow", [s.x * 0.28, 0.18, 0.08], [s.x * 0.18, 0.24, -s.z * 0.10], "#E9E2D8", radius: 0.04)
+                box("sofa.blue-pillow", [s.x * 0.31, 0.21, 0.085], [-s.x * 0.18, 0.27, -s.z * 0.15], AppColor.furniture.sofaBluePillow, radius: 0.04)
+                box("sofa.cream-pillow", [s.x * 0.28, 0.18, 0.08], [s.x * 0.18, 0.24, -s.z * 0.10], AppColor.furniture.sofaCreamPillow, radius: 0.04)
                 root.findEntity(named: "sofa.blue-pillow")?.orientation = simd_quatf(angle: -0.12, axis: [0, 0, 1])
                 root.findEntity(named: "sofa.cream-pillow")?.orientation = simd_quatf(angle: 0.15, axis: [0, 0, 1])
                 let throwCloth = ModelEntity(mesh: ReferenceQuiltMesh.sofaThrow(width: s.x * 0.36, depth: s.z),
-                                            materials: [material("#9FB9CB", part: "sofa.throw")])
+                                            materials: [material(AppColor.furniture.sofaThrow, part: "sofa.throw")])
                 throwCloth.name = "sofa.throw"
                 throwCloth.position.x = -s.x * 0.10
                 root.addChild(throwCloth)
@@ -409,16 +409,16 @@ enum CozyFurniture {
             ball("shelf.flower.center", [0.035, 0.035, 0.035], [0.24, 0.105, 0.052], CozyRoomPalette.wood)
         case .plant:
             if cutaway {
-                box("pot", [0.20, 0.15, 0.20], [0, 0.075, 0], "#FFFFFF", radius: 0.015)
-                box("stem", [0.018, 0.19, 0.018], [0, 0.20, 0], "#839C64", radius: 0.008)
+                box("pot", [0.20, 0.15, 0.20], [0, 0.075, 0], AppColor.furniture.plantPot, radius: 0.015)
+                box("stem", [0.018, 0.19, 0.018], [0, 0.20, 0], AppColor.furniture.plantStem, radius: 0.008)
                 for (size, position) in [(SIMD3<Float>(0.20, 0.21, 0.19), SIMD3<Float>(0, 0.34, 0)),
                                          (SIMD3<Float>(0.16, 0.17, 0.15), SIMD3<Float>(-0.07, 0.23, 0.05)),
                                          (SIMD3<Float>(0.15, 0.16, 0.14), SIMD3<Float>(0.07, 0.24, 0.04))] {
-                    ball("leaf", size, position, item.colorName ?? "#7EAA54")
+                    ball("leaf", size, position, item.colorName ?? AppColor.furniture.plantLeaf)
                 }
             } else {
             ball("pot", [s.x, 0.19, s.z], [0, 0.095, 0], CozyRoomPalette.surface)
-            box("stem", [0.018, 0.29, 0.018], [0, 0.30, 0], "#839C64", radius: 0.008)
+            box("stem", [0.018, 0.29, 0.018], [0, 0.30, 0], AppColor.furniture.plantStem, radius: 0.008)
             for i in 0..<8 {
                 let angle = Float(i) * 2.4
                 ball("leaf", [0.11, 0.065, 0.08], [cos(angle) * 0.06, 0.21 + Float(i) * 0.034, sin(angle) * 0.06], main)
@@ -482,12 +482,12 @@ enum CozyFurniture {
                     child.position.z += sideZ * 0.01
                 }
             }
-            box("back.support", [0.08, 0.14, 0.055], [0, 0.22, -s.z * 0.42], "#A17450", radius: 0.012)
+            box("back.support", [0.08, 0.14, 0.055], [0, 0.22, -s.z * 0.42], AppColor.furniture.chairWood, radius: 0.012)
         }
         if cutaway, item.kind == .shelf {
             for child in Array(root.children) where child.name.hasPrefix("shelf.flower") || child.name == "plant.bud" { child.removeFromParent() }
             for index in 0..<3 {
-                ball("bookend", [0.065, 0.07, 0.065], [0.23, 0.08 + Float(index) * 0.06, 0.015], "#FFFFFF")
+                ball("bookend", [0.065, 0.07, 0.065], [0.23, 0.08 + Float(index) * 0.06, 0.015], AppColor.furniture.bookend)
             }
         }
         if item.kind == .bed, cutaway {
@@ -532,7 +532,7 @@ enum CozyFurniture {
             }
             root.findEntity(named: "pillow.pile")?.removeFromParent()
             root.findEntity(named: "headboard.pile")?.removeFromParent()
-            box("headboard.pad", [s.x * 0.72, 0.39, 0.09], [0, 0.47, -s.z * 0.43], "#ECE3D6", radius: 0.06)
+            box("headboard.pad", [s.x * 0.72, 0.39, 0.09], [0, 0.47, -s.z * 0.43], AppColor.furniture.headboardPad, radius: 0.06)
             if let quilt = root.findEntity(named: "duvet") as? ModelEntity {
                 quilt.model?.mesh = ReferenceQuiltMesh.make(size: [s.x * 1.01, 0.20, s.z * 0.71])
             }
@@ -544,7 +544,7 @@ enum CozyFurniture {
             let top = item.kind.seatHeight ?? 0.47
             for side: Float in [-1, 1] {
                 box("leg.panel", [s.x * 0.10, top - 0.055, s.z * 0.90],
-                    [side * s.x * 0.43, (top - 0.055) / 2, 0], "#A17450", radius: 0.025)
+                    [side * s.x * 0.43, (top - 0.055) / 2, 0], AppColor.furniture.deskWood, radius: 0.025)
             }
             if let cup = root.findEntity(named: "pencil.cup") as? ModelEntity {
                 let key = "interior-pencil-cup"
@@ -553,7 +553,7 @@ enum CozyFurniture {
                 cup.model?.mesh = mesh
                 cup.position = [-0.145, top + 0.06375, 0.12]
                 cup.scale = .one
-                ball("pencil.cup.inner", [0.073, 0.002, 0.073], [-0.145, top + 0.128, 0.12], "#645A51")
+                ball("pencil.cup.inner", [0.073, 0.002, 0.073], [-0.145, top + 0.128, 0.12], AppColor.furniture.pencilCupInner)
             }
             for pencil in root.children where pencil.name == "pencil" {
                 pencil.position.x -= 0.02
@@ -568,13 +568,13 @@ enum CozyFurniture {
                 mat.model?.mesh = CozyArtworkMesh.make(.mat)
             }
             if item.photoData == nil {
-                for (shape, name, color) in [(CozyArtworkMesh.Shape.blue, "art.blue", "#A8BECF"), (.sand, "art.sand", "#DDCEB9")] {
+                for (shape, name, color) in [(CozyArtworkMesh.Shape.blue, "art.blue", AppColor.furniture.artBlue), (.sand, "art.sand", AppColor.furniture.artSand)] {
                     let relief = ModelEntity(mesh: CozyArtworkMesh.make(shape), materials: [material(color, part: name)])
                     relief.name = name
                     relief.position.z = 0.041
                     root.addChild(relief)
                 }
-                ball("art.pebble", [0.055, 0.075, 0.012], [0.065, 0.105, 0.043], "#DDCEB9")
+                ball("art.pebble", [0.055, 0.075, 0.012], [0.065, 0.105, 0.043], AppColor.furniture.artSand)
             }
         }
         if item.kind == .shelf, !cutaway {
@@ -582,7 +582,7 @@ enum CozyFurniture {
             for child in Array(root.children) where child.name.contains("leaf") { child.removeFromParent() }
             let leafMesh = CozyLeafMesh.make()
             var leafMaterials: [PhysicallyBasedMaterial] = []
-            for tint in ["#496C2C", "#64873C", "#7A984B"] {
+            for tint in [AppColor.furniture.leafDark, AppColor.furniture.leafMid, AppColor.furniture.leafLight] {
                 var leafMaterial = PhysicallyBasedMaterial()
                 leafMaterial.baseColor.tint = Palette.uiColor(tint)
                 leafMaterial.roughness = 0.78; leafMaterial.faceCulling = .none
@@ -630,7 +630,7 @@ enum CozyFurniture {
         if item.kind == .lamp {
             let glow = PointLight()
             glow.name = "desk-lamp-light"
-            glow.light.color = Palette.uiColor("#FFE3A9")
+            glow.light.color = Palette.uiColor(AppColor.furniture.lampGlow)
             glow.light.intensity = 0
             glow.light.attenuationRadius = 1.5
             glow.position = [0, 0.19, 0]
@@ -800,19 +800,19 @@ enum CozyFurniture {
     }
 
     static func defaultColor(for kind: FurnitureKind, cutaway: Bool = false) -> String {
-        if cutaway, kind == .bed { return "#A2C6F1" }
+        if cutaway, kind == .bed { return AppColor.furniture.cutawayBed }
         return cutaway ? kind.defaultColorName : interiorColor(for: kind)
     }
 
     private static func interiorColor(for kind: FurnitureKind) -> String {
         switch kind {
-        case .floor: "#B98C68"
-        case .bed: "#B6CEDD"
-        case .chair, .sofa: "#F5F2EB"
-        case .frame: "#F3F1ED"
-        case .lamp: "#F5F3EC"
-        case .rugRound, .rugSquare: "#F5F1E9"
-        case .desk, .shelf: "#A17450"
+        case .floor: AppColor.furniture.floorDefault
+        case .bed: AppColor.furniture.bedDefault
+        case .chair, .sofa: AppColor.furniture.seatDefault
+        case .frame: AppColor.furniture.frameDefault
+        case .lamp: AppColor.furniture.lampDefault
+        case .rugRound, .rugSquare: AppColor.furniture.rugDefault
+        case .desk, .shelf: AppColor.furniture.wood
         default: kind.defaultColorName
         }
     }
@@ -829,7 +829,7 @@ enum CozyFurniture {
             if let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 0.6, 1]) {
                 context.drawLinearGradient(gradient, start: .zero, end: CGPoint(x: 0, y: 512), options: [])
             }
-            Palette.uiColor(daylight.phase == .night ? "#EDE9CE" : "#FFE3B0").setFill()
+            Palette.uiColor(daylight.phase == .night ? AppColor.furniture.moonNight : AppColor.furniture.sunDisc).setFill()
             context.fillEllipse(in: CGRect(x: 170, y: daylight.phase == .sunset ? 330 : 50, width: 42, height: 42))
             if daylight.phase == .night {
                 for i in 0..<14 { context.fillEllipse(in: CGRect(x: (i * 71) % 250, y: 20 + (i * 83) % 380, width: 2, height: 2)) }
@@ -844,7 +844,7 @@ enum CozyFurniture {
                 }
                 context.addPath(cloud)
                 context.clip()
-                if let light = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [Palette.uiColor(daylight.phase == .night ? "#8995B0" : "#FFFFFF").cgColor, Palette.uiColor(daylight.phase == .night ? "#52617F" : "#E4F0F6").cgColor] as CFArray, locations: [0, 1]) {
+                if let light = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [Palette.uiColor(daylight.phase == .night ? AppColor.furniture.cloudNightTop : AppColor.furniture.white).cgColor, Palette.uiColor(daylight.phase == .night ? AppColor.furniture.cloudNightBottom : AppColor.furniture.cloudDayBottom).cgColor] as CFArray, locations: [0, 1]) {
                     context.drawLinearGradient(light, start: CGPoint(x: 0, y: -17), end: CGPoint(x: 0, y: 30), options: [])
                 }
                 context.restoreGState()
@@ -864,7 +864,7 @@ enum CozyFurniture {
                 context.saveGState()
                 context.addEllipse(in: rect)
                 context.clip()
-                if let foliage = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [Palette.uiColor(daylight.phase == .night ? "#52665D" : "#D3E3AA").cgColor, Palette.uiColor(daylight.phase == .night ? "#293D3A" : "#52763D").cgColor] as CFArray, locations: [0, 1]) {
+                if let foliage = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: [Palette.uiColor(daylight.phase == .night ? AppColor.furniture.foliageNightTop : AppColor.furniture.foliageDayTop).cgColor, Palette.uiColor(daylight.phase == .night ? AppColor.furniture.foliageNightBottom : AppColor.furniture.foliageDayBottom).cgColor] as CFArray, locations: [0, 1]) {
                     let highlight = CGPoint(x: rect.minX + rect.width * 0.30, y: rect.minY + rect.height * 0.25)
                     context.drawRadialGradient(foliage, startCenter: highlight, startRadius: 0,
                                                endCenter: highlight, endRadius: rect.width * 0.85,
@@ -896,7 +896,7 @@ enum CozyFurniture {
         }
         guard let cgImage = image.cgImage,
               let mask = try? await TextureResource(image: cgImage, options: .init(semantic: .raw)) else { return nil }
-        var material = UnlitMaterial(color: Palette.uiColor("#816A91"))
+        var material = UnlitMaterial(color: Palette.uiColor(AppColor.furniture.contactShadow))
         material.blending = .transparent(opacity: .init(scale: 0.30, texture: .init(mask)))
         return material
     }

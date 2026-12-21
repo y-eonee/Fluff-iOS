@@ -132,7 +132,7 @@ struct AmbientSoundView: View {
               Text(sound.title).pretendard(sheet == nil ? .regular : .medium, sheet == nil ? 14 : 13, tracking: sheet == nil ? -0.7 : 0)
             }.frame(height: 20.3)
           }.frame(maxWidth: .infinity).frame(height: 96)
-            .modifier(RepresentativeSelectionSurface(selected: chosen == sound, radius: 12, neutral: sheet == nil ? Color.rep4.c01 : Color(uiColor: Palette.uiColor("#F7F7F7"))))
+            .modifier(RepresentativeSelectionSurface(selected: chosen == sound, radius: 12, neutral: sheet == nil ? Color.rep4.c01 : Color(uiColor: Palette.uiColor(AppColor.ambient.sheetNeutral))))
         }.buttonStyle(.plain).accessibilityAddTraits(chosen == sound ? .isSelected : [])
           .accessibilityHint("잠깐 미리 들어요")
       }
@@ -145,7 +145,7 @@ struct AmbientSoundView: View {
         D1Choice(title: value == 0 ? "계속" : value == 60 ? "1시간" : "\(value)분",
                  selected: minutes == (value == 0 ? nil : value), fillsWidth: true,
                  height: sheet == nil ? 40 : 44, fontSize: 12.743,
-                 neutral: sheet == nil ? Color.rep4.c01 : Color(uiColor: Palette.uiColor("#F7F7F7"))) {
+                 neutral: sheet == nil ? Color.rep4.c01 : Color(uiColor: Palette.uiColor(AppColor.ambient.sheetNeutral))) {
           minutes = value == 0 ? nil : value
           if value > 0 { customMinutes = value }
         }
@@ -209,7 +209,7 @@ struct AmbientSoundView: View {
             }.buttonStyle(.plain).accessibilityLabel(player.isPlaying ? "일시정지" : "다시 재생")
           }
           GeometryReader { geometry in
-            RoundedRectangle(cornerRadius: 3).fill(Color(uiColor: Palette.uiColor("#CAE4FE")))
+            RoundedRectangle(cornerRadius: 3).fill(Color(uiColor: Palette.uiColor(AppColor.ambient.progress)))
             RoundedRectangle(cornerRadius: 3).fill(Color.rep4.c03)
               .frame(width: geometry.size.width * player.progress(at: context.date), height: 6.735)
           }.frame(height: 7.936).padding(.top, 10)

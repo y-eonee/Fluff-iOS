@@ -40,7 +40,7 @@ enum PhotoSuitModel {
         }
         groups[.ears]!.position = head.position
         groups[.ears]!.scale *= head.scale
-        func color(_ part: DollPart) -> String { configuration.part(part).color ?? "#F7F5F4" }
+        func color(_ part: DollPart) -> String { configuration.part(part).color ?? AppColor.photoSuit.base }
         func oval(_ name: String, part: DollPart, size: SIMD3<Float>, at: SIMD3<Float> = .zero, tint: String? = nil) -> ModelEntity {
             let entity = ModelEntity(mesh: PresetDollModel.unitSphere(), materials: [material(tint ?? color(part))])
             entity.name = name; entity.scale = size; entity.position = at; groups[part]!.addChild(entity)
@@ -63,21 +63,21 @@ enum PhotoSuitModel {
                 let ear = ModelEntity(mesh: PresetDollModel.roundedEar(width: 0.088, height: 0.125, depth: 0.055), materials: [material(color(.ears))])
                 ear.position = [side * 0.102, 0.091, -0.017]
                 ear.orientation = simd_quatf(angle: -side * 0.44, axis: [0, 0, 1]); groups[.ears]!.addChild(ear)
-                let inner = ModelEntity(mesh: PresetDollModel.roundedEar(width: 0.052, height: 0.080, depth: 0.013), materials: [material("#DDC9C2")])
+                let inner = ModelEntity(mesh: PresetDollModel.roundedEar(width: 0.052, height: 0.080, depth: 0.013), materials: [material(AppColor.photoSuit.earLining)])
                 inner.position = [side * 0.108, 0.097, 0.013]; inner.orientation = ear.orientation; groups[.ears]!.addChild(inner)
             } else if configuration.shape == .bear {
                 _ = oval("round-ear", part: .ears, size: [0.090, 0.090, 0.055], at: [side * 0.11, 0.083, -0.015])
-                _ = oval("ear-lining", part: .ears, size: [0.054, 0.055, 0.014], at: [side * 0.11, 0.083, 0.015], tint: "#DDC9C2")
+                _ = oval("ear-lining", part: .ears, size: [0.054, 0.055, 0.014], at: [side * 0.11, 0.083, 0.015], tint: AppColor.photoSuit.earLining)
             } else {
                 let ear = oval("floppy-ear", part: .ears, size: [0.072, 0.208, 0.055], at: [side * 0.132, 0.010, -0.015])
                 ear.orientation = simd_quatf(angle: side * 0.27, axis: [0, 0, 1])
-                let inner = oval("ear-lining", part: .ears, size: [0.043, 0.157, 0.013], at: [side * 0.136, 0.001, 0.014], tint: "#DDC9C2")
+                let inner = oval("ear-lining", part: .ears, size: [0.043, 0.157, 0.013], at: [side * 0.136, 0.001, 0.014], tint: AppColor.photoSuit.earLining)
                 inner.orientation = ear.orientation
             }
         }
         // The seam is a shallow inset oval, not the thick circular rim of the earlier model.
-        _ = oval("face.seam", part: .head, size: [0.247, 0.122, 0.018], at: [0, -0.032, 0.092], tint: "#D8D2CE")
-        _ = oval("face.lining", part: .head, size: [0.242, 0.117, 0.021], at: [0, -0.031, 0.095], tint: "#F8F5F2")
+        _ = oval("face.seam", part: .head, size: [0.247, 0.122, 0.018], at: [0, -0.032, 0.092], tint: AppColor.photoSuit.faceSeam)
+        _ = oval("face.lining", part: .head, size: [0.242, 0.117, 0.021], at: [0, -0.031, 0.095], tint: AppColor.photoSuit.faceLining)
         if let data = configuration.face, let image = ImageDownsampling.image(data, maxPixel: 1024), let cg = image.cgImage,
            let texture = try? await TextureResource(image: cg, options: .init(semantic: .color)) {
             var photoMaterial = UnlitMaterial(); photoMaterial.color = .init(tint: .white, texture: .init(texture))

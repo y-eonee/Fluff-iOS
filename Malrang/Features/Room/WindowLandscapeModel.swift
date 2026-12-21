@@ -21,16 +21,16 @@ enum WindowLandscapeModel {
             value.emissiveIntensity = glow
             return value
         }
-        let palette = overcast ? ["#B3CBD5", "#92B5B1", "#779C88"] : ["#B3CEDC", "#90B6AD", "#7CA184"]
+        let palette = overcast ? [AppColor.landscape.hillOvercastFar, AppColor.landscape.hillOvercastMiddle, AppColor.landscape.hillOvercastNear] : [AppColor.landscape.hillFar, AppColor.landscape.hillMiddle, AppColor.landscape.hillNear]
         for layer in 0..<3 {
             let hill = ModelEntity(mesh: terrain(layer: layer), materials: [material(palette[layer], glow: 0.06, detailScale: 12)])
             hill.name = "landscape.ridge.\(layer)"
             hill.components.set(DynamicLightShadowComponent(castsShadow: false))
             root.addChild(hill)
         }
-        let leafColors = ["#71976A", "#91AD80", "#6B9478"]
+        let leafColors = [AppColor.landscape.leafDark, AppColor.landscape.leafLight, AppColor.landscape.leafCool]
         let textile = await PresetTextile.textures()
-        var bark = material("#A38A6E")
+        var bark = material(AppColor.landscape.bark)
         if let grain = await RoomWoodMaterial.timberTexture() { bark.baseColor.texture = .init(grain) }
         bark.textureCoordinateTransform.scale = [2, 3]
         func foliage(_ hex: String) -> PhysicallyBasedMaterial {
@@ -76,13 +76,13 @@ enum WindowLandscapeModel {
             root.addChild(tree)
         }
         for (tone, mesh) in grass().enumerated() {
-            let clump = ModelEntity(mesh: mesh, materials: [foliage(["#82A68A", "#8BAE90", "#80A486"][tone])])
+            let clump = ModelEntity(mesh: mesh, materials: [foliage([AppColor.landscape.clumpDark, AppColor.landscape.clumpLight, AppColor.landscape.clumpCool][tone])])
             clump.name = "landscape.fine-grass.\(tone)"
             clump.components.set(DynamicLightShadowComponent(castsShadow: false))
             root.addChild(clump)
         }
         var timber = PhysicallyBasedMaterial()
-        timber.baseColor.tint = Palette.uiColor(frameColor ?? "#C5AB88")
+        timber.baseColor.tint = Palette.uiColor(frameColor ?? AppColor.landscape.windowFrame)
         timber.roughness = 0.68
         if let grain = await RoomWoodMaterial.timberTexture() { timber.baseColor.texture = .init(grain) }
         timber.textureCoordinateTransform.scale = [2, 1]

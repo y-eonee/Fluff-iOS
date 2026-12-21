@@ -16,7 +16,7 @@ enum CozyHomeStyle {
     static let tabLipInset: CGFloat = 6
     static let tabLeading: CGFloat = 27.6
     static let tabTrailing: CGFloat = 21.6
-    static let tabFrost = Color(uiColor: Palette.uiColor("#FFF9F2"))
+    static let tabFrost = Color(uiColor: Palette.uiColor(AppColor.chrome.tabFrost))
     static let tabReflection = LinearGradient(stops: [.init(color: .white.opacity(0.55), location: 0),
                                                      .init(color: .white.opacity(0.04), location: 0.20),
                                                      .init(color: .clear, location: 0.65),
@@ -25,8 +25,8 @@ enum CozyHomeStyle {
     static let selectedLipOffset: CGFloat = -12
     static let idleLipOffset: CGFloat = -6
     static let selectedLipAngle = -3.07
-    static let selectedLip = LinearGradient(colors: [Color(uiColor: Palette.uiColor("#EFE5FF")), .white,
-                                                      Color(uiColor: Palette.uiColor("#F4EBFE"))],
+    static let selectedLip = LinearGradient(colors: [Color(uiColor: Palette.uiColor(AppColor.chrome.lipStart)), .white,
+                                                      Color(uiColor: Palette.uiColor(AppColor.chrome.lipEnd))],
                                             startPoint: .leading, endPoint: .trailing)
     static let glassHighlight = LinearGradient(colors: [.white.opacity(0.9), .white.opacity(0.08), .white.opacity(0.5)],
                                                startPoint: .topLeading, endPoint: .bottomTrailing)
@@ -41,7 +41,7 @@ struct CozyHomeAction: View {
         Button(action: action) {
             Image(asset)
                 .frame(width: CozyHomeStyle.button, height: CozyHomeStyle.button)
-                .glassEffect(.clear.tint(Color(uiColor: Palette.uiColor("#E9DFEE")).opacity(0.32)).interactive(), in: Circle())
+                .glassEffect(.clear.tint(Color(uiColor: Palette.uiColor(AppColor.chrome.glassTint)).opacity(0.32)).interactive(), in: Circle())
                 .overlay {
                     Circle().strokeBorder(CozyHomeStyle.glassHighlight, lineWidth: CozyHomeStyle.tabLine)
                 }

@@ -39,10 +39,10 @@ iPhone · iOS 26.4+ · SwiftUI · RealityKit · Vision · 2026 SMVD 사용자경
 
 ### 디자인 토큰 자동화
 
-Figma의 색상 변수·그라데이션·서체 값을 [design-tokens.json](design-tokens.json) 한 곳에 정리하고, 스크립트로 Xcode 리소스와 Swift 코드를 생성합니다.
+Figma의 색상 변수·그라데이션·서체 값과 화면·3D 재질에서 지정한 색상을 [design-tokens.json](design-tokens.json) 한 곳에 정리하고, 스크립트로 Xcode 리소스와 Swift 코드를 생성합니다.
 
 ```text
-Figma → design-tokens.json → sync_color_tokens.py → 색상 에셋 + Swift 접근자
+Figma 값 + 화면·3D 색상 → design-tokens.json → sync_color_tokens.py → 색상 에셋 + Swift 코드
 ```
 
 | 생성 결과 | 내용 |
@@ -50,6 +50,7 @@ Figma → design-tokens.json → sync_color_tokens.py → 색상 에셋 + Swift 
 | Asset Catalog | 원본 색상 35개와 호환용 색상을 `colorset`으로 생성 |
 | [ColorTokens.swift](Malrang/DesignSystem/ColorTokens.swift) | `Color.rep4.c01`처럼 코드에서 쓰는 색상 접근자 |
 | [RepresentativeTokens.swift](Malrang/DesignSystem/RepresentativeTokens.swift) | 그라데이션 9종, 서체 스타일 25종 |
+| [AppColorTokens.swift](Malrang/DesignSystem/AppColorTokens.swift) | `AppColor.furniture.headboard`처럼 화면·3D 재질에서 쓰는 색상 288개 |
 
 ```sh
 python3 scripts/sync_color_tokens.py
@@ -57,7 +58,8 @@ python3 scripts/sync_color_tokens.py
 
 - 색상 토큰에는 Figma 변수 ID와 사용처를 함께 남겨 원본과 대조할 수 있습니다.
 - 생성된 Swift 파일은 직접 고치지 않고 JSON을 수정해 다시 만듭니다.
-- 뷰나 3D 재질에 직접 지정한 색상은 자동으로 바뀌지 않습니다.
+- 화면·3D 색상도 `appColors`에서 값을 바꾸고 스크립트를 실행하면 코드에 반영됩니다.
+- 조명 세기처럼 수치로 계산하는 색과 검수·내보내기 도구의 색은 토큰에 넣지 않았습니다.
 
 ### 사진 한 장을 입체 인형으로
 

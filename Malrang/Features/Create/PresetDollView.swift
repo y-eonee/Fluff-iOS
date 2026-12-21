@@ -37,13 +37,13 @@ struct PresetDollView: UIViewRepresentable {
         camera.look(at: [0, target, 0], from: [sin(cameraYaw) * cos(cameraPitch) * distance,
                     target + sin(cameraPitch) * distance + 0.02, cos(cameraYaw) * cos(cameraPitch) * distance], relativeTo: nil)
         anchor.addChild(camera)
-        let light = DirectionalLight(); light.light.intensity = 2300; light.light.color = Palette.uiColor(configuration.isPhotoSuit == true ? "#FFFDFC" : "#FFF0D4")
+        let light = DirectionalLight(); light.light.intensity = 2300; light.light.color = Palette.uiColor(configuration.isPhotoSuit == true ? AppColor.lighting.photoSuitKey : AppColor.lighting.presetKey)
         var shadow = DirectionalLightComponent.Shadow()
         shadow.shadowProjection = .automatic(maximumDistance: 2)
         shadow.depthBias = 0.5; light.shadow = shadow
         light.look(at: [0, 0.2, 0], from: [-2, 2.4, 2], relativeTo: nil); anchor.addChild(light)
-        let fill = DirectionalLight(); fill.light.intensity = 1000; fill.light.color = Palette.uiColor(configuration.isPhotoSuit == true ? "#F7F5FA" : "#FFF3DF"); fill.look(at: [0, 0.2, 0], from: [0, 0.5, 3], relativeTo: nil); anchor.addChild(fill)
-        let rim = DirectionalLight(); rim.light.intensity = 650; rim.light.color = Palette.uiColor("#FFF8ED")
+        let fill = DirectionalLight(); fill.light.intensity = 1000; fill.light.color = Palette.uiColor(configuration.isPhotoSuit == true ? AppColor.lighting.photoSuitFill : AppColor.lighting.presetFill); fill.look(at: [0, 0.2, 0], from: [0, 0.5, 3], relativeTo: nil); anchor.addChild(fill)
+        let rim = DirectionalLight(); rim.light.intensity = 650; rim.light.color = Palette.uiColor(AppColor.lighting.presetRim)
         rim.look(at: [0, 0.2, 0], from: [1, 0.7, 0.1], relativeTo: nil); anchor.addChild(rim)
         view.scene.addAnchor(anchor)
         context.coordinator.anchor = anchor; context.coordinator.view = view

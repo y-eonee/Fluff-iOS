@@ -136,13 +136,13 @@ struct RepresentativeConfirmDialog: View {
                     .frame(minHeight: message.contains("\n") ? 40.6 : 20.3)
                 HStack(spacing: 12) {
                     Button(leaveTitle, action: onLeave).modifier(RepresentativeActionSurface(primary: false, height: 44))
-                        .overlay { if outlinesSecondary { Capsule().strokeBorder(Color(uiColor: Palette.uiColor("#EEEEEE")), lineWidth: 1).allowsHitTesting(false) } }
+                        .overlay { if outlinesSecondary { Capsule().strokeBorder(Color(uiColor: Palette.uiColor(AppColor.button.secondaryOutline)), lineWidth: 1).allowsHitTesting(false) } }
                     Button(stayTitle, action: onStay).modifier(RepresentativeActionSurface(primary: true, height: 44))
                 }
             }.foregroundStyle(Color.rep4.c03).padding(25)
                 .background(Color.rep4.c01, in: RoundedRectangle(cornerRadius: 22)).padding(.horizontal, 22)
                 .compositingGroup()
-                .shadow(color: Color(uiColor: Palette.uiColor("#4A6B63")).opacity(0.1), radius: 12, y: 8)
+                .shadow(color: Color(uiColor: Palette.uiColor(AppColor.button.shadow)).opacity(0.1), radius: 12, y: 8)
                 .offset(y: verticalOffset + (geometry.safeAreaInsets.bottom - geometry.safeAreaInsets.top) / 2)
                 .accessibilityAddTraits(.isModal)
         }.frame(width: geometry.size.width, height: geometry.size.height)

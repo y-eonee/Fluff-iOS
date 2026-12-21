@@ -8,8 +8,8 @@ struct FurnitureColorChoices: View {
     var onPhoto: (() -> Void)? = nil
     @State private var showingPicker = false
     private let colors: [(String?, String)] = [
-        (nil, "원래 색상"), ("#FBF5EE", "아이보리"), ("#8FB8AE", "세이지"), ("#E3EEEA", "민트"),
-        ("#FFEFD6", "버터"), ("#F6D5BE", "피치"), ("#C3B7E0", "라벤더")
+        (nil, "원래 색상"), (AppColor.choice.ivory, "아이보리"), (AppColor.choice.sage, "세이지"), (AppColor.choice.mint, "민트"),
+        (AppColor.choice.butter, "버터"), (AppColor.choice.peach, "피치"), (AppColor.choice.lavender, "라벤더")
     ]
     private let swatches = ["original", "ivory", "sage", "mint", "butter", "peach", "lavender"]
     var body: some View {

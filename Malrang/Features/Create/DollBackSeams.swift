@@ -6,7 +6,7 @@ enum DollBackSeams {
   static func add(to model: Entity) {
     guard model.findEntity(named: "rear.seam") == nil else { return }
     var thread = PhysicallyBasedMaterial()
-    thread.baseColor.tint = Palette.uiColor("#CEBFB2")
+    thread.baseColor.tint = Palette.uiColor(AppColor.doll.backThread)
     thread.roughness = 1.0
     if let head = model.findEntity(named: DollPart.head.rawValue) {
       for i in 0..<17 {

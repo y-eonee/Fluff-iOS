@@ -272,8 +272,8 @@ enum PresetDollModel {
         let textile = await PresetTextile.textures()
         let texture = textile?.color
         let normal = textile?.normal
-        let fur = configuration.shape == .bear ? "#C4AD97" : configuration.shape == .rabbit ? "#E3D7CF" : "#E1D8D2"
-        let garment = configuration.shape == .bear ? "#A67F79" : configuration.shape == .rabbit ? "#9E8CA8" : "#94A58D"
+        let fur = configuration.shape == .bear ? AppColor.presetDoll.bearFur : configuration.shape == .rabbit ? AppColor.presetDoll.rabbitFur : AppColor.presetDoll.catFur
+        let garment = configuration.shape == .bear ? AppColor.presetDoll.bearGarment : configuration.shape == .rabbit ? AppColor.presetDoll.rabbitGarment : AppColor.presetDoll.catGarment
         var materials: [String: PhysicallyBasedMaterial] = [:]
         func material(_ hex: String, cloth: Bool = true) -> PhysicallyBasedMaterial {
             let key = "\(hex)-\(cloth)"
@@ -331,7 +331,7 @@ enum PresetDollModel {
         _ = ball("neck.fur", .torso, [0.120 * neckWidth, 0.080, 0.108], [0, 0.042, 0.006], color(.head, fur))
         let apron = ModelEntity(mesh: apronMesh(), materials: [apronMaterial(color(.torso, garment))])
         apron.name = "apron"; apron.position = [0, -0.006, 0.005]; groups[.torso]!.addChild(apron)
-        let pocketTint = configuration.shape == .bear ? "#B4867D" : configuration.shape == .rabbit ? "#A793B0" : "#9BAB92"
+        let pocketTint = configuration.shape == .bear ? AppColor.presetDoll.bearPocket : configuration.shape == .rabbit ? AppColor.presetDoll.rabbitPocket : AppColor.presetDoll.catPocket
         var pocketEdgeMaterial = apronMaterial(color(.torso, garment))
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         Palette.uiColor(color(.torso, garment)).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
@@ -341,7 +341,7 @@ enum PresetDollModel {
         pocketEdge.position = [0, -0.0235, 0.076]; groups[.torso]!.addChild(pocketEdge)
         let pocket = ModelEntity(mesh: pocketMesh(), materials: [apronMaterial(color(.torso, pocketTint))])
         pocket.position = [0, -0.023, 0.077]; groups[.torso]!.addChild(pocket)
-        let thread = configuration.shape == .bear ? "#C49A90" : configuration.shape == .rabbit ? "#BBAACB" : "#B4C0A4"
+        let thread = configuration.shape == .bear ? AppColor.presetDoll.bearThread : configuration.shape == .rabbit ? AppColor.presetDoll.rabbitThread : AppColor.presetDoll.catThread
         if detail == .full {
         for side: Float in [-1, 1] {
             for i in 0..<6 {
@@ -366,9 +366,9 @@ enum PresetDollModel {
         }
         }
         for x: Float in [-0.034, 0.034] {
-            let strap = ModelEntity(mesh: .generateBox(size: [0.009, 0.031, 0.008], cornerRadius: 0.004), materials: [material("#FFF2D9")])
+            let strap = ModelEntity(mesh: .generateBox(size: [0.009, 0.031, 0.008], cornerRadius: 0.004), materials: [material(AppColor.presetDoll.strapButton)])
             strap.position = [x, 0.023, 0.064]; groups[.torso]!.addChild(strap)
-            _ = ball("button", .torso, [0.015, 0.015, 0.009], [x, 0.010, 0.071], "#FFF2D9")
+            _ = ball("button", .torso, [0.015, 0.015, 0.009], [x, 0.010, 0.071], AppColor.presetDoll.strapButton)
         }
         for part in [DollPart.leftArm, .rightArm] {
             let arm = PresetArmMesh.make(side: part == .leftArm ? -1 : 1, material: material(color(part, fur)), includePile: detail == .full)
@@ -384,10 +384,10 @@ enum PresetDollModel {
             groups[.ears] = ear
             if configuration.shape == .bear {
                 _ = ball("round-ear", .ears, [0.087, 0.09, 0.065], [side * 0.104, 0.083, -0.018], color(.ears, fur))
-                _ = ball("ear-lining", .ears, [0.039, 0.044, 0.012], [side * 0.104, 0.083, 0.015], "#CCA5A5")
+                _ = ball("ear-lining", .ears, [0.039, 0.044, 0.012], [side * 0.104, 0.083, 0.015], AppColor.presetDoll.bearEarLining)
             } else {
                 for mesh in PresetEarMesh.make(shape: configuration.shape, side: side,
-                                               fur: material(color(.ears, fur)), lining: material("#E8B4B5")) {
+                                               fur: material(color(.ears, fur)), lining: material(AppColor.presetDoll.rabbitEarLining)) {
                     ear.addChild(mesh)
                 }
             }
@@ -408,7 +408,7 @@ enum PresetDollModel {
                                                 offsetY: configuration.faceOffsetY ?? 0,
                                                 radiusX: 0.081 * configuration.openingScale,
                                                 radiusY: 0.072 * configuration.openingScale, headWidth: headWidth)
-            let backing = ModelEntity(mesh: photoMesh, materials: [material("#FFF4E7")])
+            let backing = ModelEntity(mesh: photoMesh, materials: [material(AppColor.presetDoll.photoBacking)])
             backing.name = "face.lining"; backing.position.z = -0.001; groups[.head]!.addChild(backing)
             let face = ModelEntity(mesh: photoMesh, materials: [faceMaterial])
             face.name = "face.user-photo"; groups[.head]!.addChild(face)
@@ -418,7 +418,7 @@ enum PresetDollModel {
             for i in 0..<80 {
                 let a = Float(i) / 80 * 2 * Float.pi
                 let stitch = ball("face.seam", .head, [0.0014, 0.0025, 0.0015],
-                                  [cos(a) * 0.086 * configuration.openingScale, -0.008 + sin(a) * 0.077 * configuration.openingScale, 0.104], "#F1DEC8")
+                                  [cos(a) * 0.086 * configuration.openingScale, -0.008 + sin(a) * 0.077 * configuration.openingScale, 0.104], AppColor.presetDoll.openingEdge)
                 stitch.position.z = PresetHeadSurface.front(x: stitch.position.x, y: stitch.position.y, width: headWidth) + 0.005
                 stitch.orientation = simd_quatf(angle: a, axis: [0, 0, 1])
             }
@@ -437,9 +437,9 @@ enum PresetDollModel {
                 }
                 return [x, yy, z + 0.0012]
             }
-            var thread = material("#523221", cloth: false)
+            var thread = material(AppColor.presetDoll.face, cloth: false)
             thread.roughness = 0.90
-            if isBear { _ = ball("muzzle", .head, [0.079, 0.057, 0.012], [0, -0.031 + yOffset, 0.093], "#F0DBC0") }
+            if isBear { _ = ball("muzzle", .head, [0.079, 0.057, 0.012], [0, -0.031 + yOffset, 0.093], AppColor.presetDoll.muzzle) }
             for side: Float in [-1, 1] {
                 if happy {
                     let path = (0...24).map { i -> SIMD3<Float> in
@@ -449,7 +449,7 @@ enum PresetDollModel {
                     groups[.head]!.addChild(PresetEmbroidery.line(path, radius: 0.0018, material: thread, name: "smiling-eye"))
                 } else {
                     let x = side * (isBear ? 0.043 : configuration.shape == .cat ? 0.039 : 0.042)
-                    let eye = ball("eye", .head, [0.0165, 0.020, 0.0045], facePoint(x, -0.014), "#523221", cloth: false)
+                    let eye = ball("eye", .head, [0.0165, 0.020, 0.0045], facePoint(x, -0.014), AppColor.presetDoll.face, cloth: false)
                     eye.model?.materials = [thread]
                     eye.components.set(DynamicLightShadowComponent(castsShadow: false))
                 }

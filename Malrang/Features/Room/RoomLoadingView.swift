@@ -10,10 +10,10 @@ struct RoomLoadingView: View {
     @State private var waitingSince = Date()
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    private let ink = Color(uiColor: Palette.uiColor("#614A40"))
+    private let ink = Color(uiColor: Palette.uiColor(AppColor.loading.ink))
     static let veil = RepresentativeGradient(
-        stops: [.init(color: Color(.sRGB, red: 0.9974356294, green: 0.9974356294, blue: 0.9974356294), location: 0),
-                .init(color: Color(.sRGB, red: 0.8878208995, green: 0.9736048579, blue: 1), location: 0.9697805643)],
+        stops: [.init(color: AppColor.loading.backdropTop, location: 0),
+                .init(color: AppColor.loading.backdropBottom, location: 0.9697805643)],
         transform: [[0.03376460448, 0.63030683994, 0.50053244829], [-0.63030683994, 0.00415693317, 0.92314726114]], opacity: 1)
 
     var body: some View {
@@ -43,7 +43,7 @@ struct RoomLoadingView: View {
                         }
                         Capsule().fill(.white).frame(width: 305.38, height: 6)
                             .overlay(alignment: .leading) {
-                                Capsule().fill(Color(uiColor: Palette.uiColor("#76D9F9")))
+                                Capsule().fill(Color(uiColor: Palette.uiColor(AppColor.loading.progress)))
                                     .frame(width: value(cotton ? "1932:6510" : "1912:7244", "width", time, 6) * (cotton ? 1 : 390 / 334.831), height: 6)
                             }
                             .scaleEffect(x: 1, y: value(cotton ? "1932:6509" : "1912:7236", "--motion-scale-y", time, 1))
@@ -87,7 +87,7 @@ struct RoomLoadingView: View {
         .frame(width: 168.274 * ratio, height: 231.806 * ratio)
         .scaleEffect(0.5)
         .frame(width: 84.137 * ratio, height: 115.903 * ratio)
-        .shadow(color: Color(uiColor: Palette.uiColor("#D0E7EF")).opacity(time < 2.1 ? 1 : 0), radius: 26.8, y: 24)
+        .shadow(color: Color(uiColor: Palette.uiColor(AppColor.loading.glow)).opacity(time < 2.1 ? 1 : 0), radius: 26.8, y: 24)
         .scaleEffect(x: reduceMotion ? 2 : value("1904:6939", "--motion-scale-x", time, 2),
                      y: reduceMotion ? 2 : value("1904:6939", "--motion-scale-y", time, 2))
         .offset(x: (45.3 + (reduceMotion ? 80.13 : value("1904:6939", "--motion-translate-x", time, 80.13))) * ratio,

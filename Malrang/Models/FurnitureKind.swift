@@ -75,7 +75,7 @@ enum FurnitureKind: String, CaseIterable {
         switch self {
         case .wall: CozyRoomPalette.ivory
         case .floor: CozyRoomPalette.floorMint
-        case .bed: "#B8D8EF"
+        case .bed: AppColor.furniture.bedKind
         case .plant: CozyRoomPalette.mint
         case .desk, .chair: CozyRoomPalette.peach
         case .shelf, .frame: CozyRoomPalette.wood

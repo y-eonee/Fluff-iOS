@@ -35,7 +35,7 @@ extension FocusFlowView {
                             .fill(Color.white).ignoresSafeArea(edges: .horizontal)
                     }
                     .overlay(alignment: .top) {
-                        Capsule().fill(Color(uiColor: Palette.uiColor("#FFFDF8"))).frame(width: 40, height: 4).offset(y: -10)
+                        Capsule().fill(Color(uiColor: Palette.uiColor(AppColor.focus.sheetHandle))).frame(width: 40, height: 4).offset(y: -10)
                     }
                     .accessibilityAction(.escape) { dismiss() }
         }

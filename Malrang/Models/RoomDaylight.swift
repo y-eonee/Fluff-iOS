@@ -12,10 +12,10 @@ struct RoomDaylight: Equatable {
   static let editor = RoomDaylight(phase: .day, strength: 1, tint: [1, 1, 1], hour: 12)
   var sky: [String] {
     switch phase {
-    case .night: ["#1D2949", "#394766", "#65718C"]
-    case .morning: ["#A9CCD9", "#EDD9D4", "#FFE8C8"]
-    case .day: ["#8CC3F2", "#B4D9F5", "#E7EDF4"]
-    case .sunset: ["#9A86B5", "#E6A6AF", "#FFD5A8"]
+    case .night: [AppColor.daylight.nightTop, AppColor.daylight.nightMiddle, AppColor.daylight.nightBottom]
+    case .morning: [AppColor.daylight.morningTop, AppColor.daylight.morningMiddle, AppColor.daylight.morningBottom]
+    case .day: [AppColor.daylight.dayTop, AppColor.daylight.dayMiddle, AppColor.daylight.dayBottom]
+    case .sunset: [AppColor.daylight.sunsetTop, AppColor.daylight.sunsetMiddle, AppColor.daylight.sunsetBottom]
     }
   }
   static var currentDate: Date {

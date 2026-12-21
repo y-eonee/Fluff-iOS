@@ -94,7 +94,7 @@ struct RoomEntranceMotion: ViewModifier {
 struct RoomLoadingBackdrop: View {
     let entrance: RoomEntrance
     var body: some View {
-        Color(uiColor: Palette.uiColor("#FFFFF4"))
+        Color(uiColor: Palette.uiColor(AppColor.room.background))
             .overlay {
                 RepresentativeGradientFill(definition: RoomLoadingView.veil)
                     .modifier(RoomEntranceMotion(entrance: entrance, node: entrance.loadingDoll == nil ? "1932:6465" : "1904:6845"))
